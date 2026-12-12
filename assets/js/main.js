@@ -314,11 +314,21 @@
     });
   })();
 
-  /* Инжиниринг: куб вращается, шестигранники «чертятся» */
-  gsap.to('.eng__cube', {
-    rotate: 120, y: -120, ease: 'none',
-    scrollTrigger: { trigger: '.eng', start: 'top bottom', end: 'bottom top', scrub: true }
-  });
+  /* Инжиниринг: шестерни чертежа крутятся при скролле (передаточное 2:1), шестигранники «чертятся» */
+  (function () {
+    var gears = $$('.eng__gear [data-gear]');
+    if (!gears.length) return;
+    var base = gears.map(function (g) { return parseFloat(g.style.getPropertyValue('--g0')) || 0; });
+    ScrollTrigger.create({
+      trigger: '.eng', start: 'top bottom', end: 'bottom top',
+      onUpdate: function (st) {
+        var a = st.progress * 140;
+        gears.forEach(function (g, i) {
+          g.style.transform = 'rotate(' + (base[i] + a * parseFloat(g.getAttribute('data-gear'))) + 'deg)';
+        });
+      }
+    });
+  })();
   $$('.step__hex').forEach(function (h, i) {
     h.style.setProperty('--dash', 140);
     gsap.to(h, {
@@ -327,9 +337,9 @@
     });
   });
 
-  /* Заявка: кубы параллакс */
-  gsap.to('.lead__cube--lg', { rotate: -40, y: -80, ease: 'none', scrollTrigger: { trigger: '.lead', start: 'top bottom', end: 'bottom top', scrub: true } });
-  gsap.to('.lead__cube--sm', { rotate: 60, y: 60, ease: 'none', scrollTrigger: { trigger: '.lead', start: 'top bottom', end: 'bottom top', scrub: true } });
+  /* Заявка: годовые кольца, параллакс */
+  gsap.to('.lead__rings--lg', { rotate: -25, y: -60, ease: 'none', scrollTrigger: { trigger: '.lead', start: 'top bottom', end: 'bottom top', scrub: true } });
+  gsap.to('.lead__rings--sm', { rotate: 40, y: 40, ease: 'none', scrollTrigger: { trigger: '.lead', start: 'top bottom', end: 'bottom top', scrub: true } });
 
   window.addEventListener('load', function () { ST.refresh(); });
   var rt;

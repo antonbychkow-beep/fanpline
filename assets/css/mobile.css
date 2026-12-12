@@ -82,7 +82,7 @@
 
 /* Инжиниринг */
 .eng { padding: 56px 0; }
-.eng__cube { width: 300px; height: 300px; left: auto; right: -140px; top: 20px; opacity: .8; }
+.eng__draw { width: 380px; height: 380px; left: auto; right: -150px; top: -10px; }
 .eng__inner { flex-direction: column; gap: 28px; }
 .eng__intro { width: 100%; gap: 16px; }
 .eng__intro .h2 { font-size: 30px; line-height: 36px; }
@@ -114,8 +114,8 @@
 .lead { padding-bottom: 12px; }
 .lead .container { padding: 0 12px; }
 .lead__box { flex-direction: column; gap: 24px; padding: 36px 22px 32px; border-radius: 20px; }
-.lead__cube--lg { width: 230px; height: 230px; left: auto; right: -70px; top: -30px; }
-.lead__cube--sm { display: none; }
+.lead__rings--lg { width: 260px; height: 260px; left: auto; right: -90px; top: -70px; }
+.lead__rings--sm { display: none; }
 .lead__title { font-size: 32px; line-height: 38px; }
 .lead__title br { display: none; }
 .lead__text { gap: 16px; }
@@ -132,7 +132,9 @@
 .footer__col--goods2 { margin-top: -18px; }
 .footer__col--goods2 .footer__head { display: none; }
 .footer__bottom { padding: 18px 0; font-size: 12px; gap: 12px; }
-.footer__wordmark { height: 60px; font-size: 19.4vw; line-height: 0.95; letter-spacing: -.04em; }
+.footer__wordmark { height: .9em; font-size: 19.4vw; line-height: 1; letter-spacing: -.04em; }
+.footer__links { flex-direction: column; gap: 6px; align-items: flex-end; }
+.adv__row { padding-left: 0; }
 .footer__word { left: -2px; }
 .footer__col a:hover { transform: none; }
 
