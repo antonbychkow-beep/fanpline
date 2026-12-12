@@ -82,7 +82,7 @@
 
 /* Инжиниринг */
 .eng { padding: 56px 0; }
-.eng__draw { width: 380px; height: 380px; left: auto; right: -150px; top: -10px; }
+.eng__draw { width: 380px; height: 380px; left: auto; right: -170px; top: -20px; opacity: .45; }
 .eng__inner { flex-direction: column; gap: 28px; }
 .eng__intro { width: 100%; gap: 16px; }
 .eng__intro .h2 { font-size: 30px; line-height: 36px; }
@@ -150,7 +150,7 @@
 .flow__panel { padding: 8px 6px 0; }
 .flow__cap b { font-size: 26px; }
 .flow__cap p { font-size: 15px; line-height: 22px; }
-.flow__dots { gap: 14px; overflow-x: auto; scrollbar-width: none; justify-content: flex-start; }
+.flow__dots { gap: 14px; overflow-x: auto; scrollbar-width: none; justify-content: flex-start; scroll-behavior: smooth; }
 .flow__dots::-webkit-scrollbar { display: none; }
 .flow__dots button { flex: none; }
 

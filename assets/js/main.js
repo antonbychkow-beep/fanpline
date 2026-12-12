@@ -320,6 +320,12 @@
       counter.textContent = (i + 1 < 10 ? '0' : '') + (i + 1);
       gsap.fromTo(counter, { yPercent: 30, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.5, ease: 'expo.out' });
       dots.forEach(function (d, k) { d.classList.toggle('is-on', k === i); d.classList.toggle('is-done', k < i); });
+      /* на телефоне строка этапов прокручивается так, чтобы активный был по центру */
+      var bar = dots[i].closest('.flow__dots');
+      if (bar.scrollWidth > bar.clientWidth) {
+        var x = dots[i].getBoundingClientRect().left - bar.getBoundingClientRect().left + bar.scrollLeft - (bar.clientWidth - dots[i].offsetWidth) / 2;
+        bar.scrollLeft = Math.max(0, x); /* плавность — scroll-behavior в mobile.css */
+      }
     }
     function paint(p) {
       var pos = p * (n - 1);

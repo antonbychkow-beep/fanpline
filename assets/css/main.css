@@ -460,9 +460,11 @@ main { overflow-x: clip; }
 .service__card .grain { --gc: rgba(20,145,74,.28); --gr: 260px; }
 .service__card:hover .grain { opacity: 1; }
 .service__card p { font-size: 16px; line-height: 25px; color: var(--muted); }
-.service__icon { width: 64px; height: 64px; border-radius: 50%; background: #fff; display: grid; place-items: center; margin-bottom: 14px; transition: background .4s; }
-.service__icon img { width: 26px; height: 26px; }
-.service__card:hover .service__icon { background: var(--lime); }
+/* обводка внутри иконки (колёса, галочка) всегда в цвет круга: currentColor = фон */
+.service__icon { --ib: #fff; width: 64px; height: 64px; border-radius: 50%; background: var(--ib); color: var(--ib); display: grid; place-items: center; margin-bottom: 14px; transition: background .4s, color .4s; }
+.service__icon svg { width: 26px; height: 26px; }
+.service__icon svg path { transition: stroke .4s; }
+.service__card:hover .service__icon { --ib: var(--lime); }
 
 /* ---------- Преимущества ---------- */
 .adv { padding: 110px 0; }
