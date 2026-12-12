@@ -340,6 +340,58 @@
     scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
   });
 
+  /* Иммерсивная сцена: горизонтальный проход по линии, заготовка меняется на конвейере */
+  (function flowScene() {
+    var flow = $('[data-flow]');
+    if (!flow) return;
+    var track = $('[data-flow-track]', flow);
+    var panels = $$('.flow__panel', flow);
+    var mats = $$('.flow__mat', flow);
+    var dots = $$('[data-flow-dot]', flow);
+    var counter = $('[data-flow-count]', flow);
+    var belt = $('.flow__belt span', flow);
+    var n = panels.length, current = -1;
+    function step() { return panels[0].offsetWidth; }
+    function setStage(i) {
+      if (i === current) return;
+      current = i;
+      counter.textContent = (i + 1 < 10 ? '0' : '') + (i + 1);
+      gsap.fromTo(counter, { yPercent: 40, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.5, ease: 'expo.out' });
+      mats.forEach(function (m, k) { m.classList.toggle('is-on', k === i); m.classList.toggle('is-past', k < i); });
+      dots.forEach(function (d, k) { d.classList.toggle('is-on', k === i); d.classList.toggle('is-done', k < i); });
+    }
+    function paint(p) {
+      var pos = p * (n - 1);
+      panels.forEach(function (el, k) {
+        var d = Math.min(1, Math.abs(pos - k));
+        el.style.setProperty('--s', (1 - d * 0.22).toFixed(3));
+        el.style.setProperty('--o', (1 - d * 0.62).toFixed(3));
+        el.style.setProperty('--iy', ((k - pos) * 14).toFixed(1) + 'px');
+      });
+      belt.style.setProperty('--belt', (-p * (n - 1) * 260).toFixed(1) + 'px');
+      setStage(Math.round(pos));
+    }
+    var tween = gsap.to(track, {
+      x: function () { return -step() * (n - 1); },
+      ease: 'none',
+      scrollTrigger: {
+        trigger: flow, pin: true, start: 'top top',
+        end: function () { return '+=' + step() * (n - 1) * 1.15; },
+        scrub: 0.6, invalidateOnRefresh: true,
+        snap: { snapTo: 1 / (n - 1), duration: { min: 0.2, max: 0.6 }, delay: 0.08, ease: 'power2.inOut' },
+        onUpdate: function (self) { paint(self.progress); }
+      }
+    });
+    paint(0);
+    dots.forEach(function (d, k) {
+      d.addEventListener('click', function () {
+        var st = tween.scrollTrigger;
+        var y = st.start + (st.end - st.start) * (k / (n - 1));
+        if (lenis) lenis.scrollTo(y); else window.scrollTo({ top: y, behavior: 'smooth' });
+      });
+    });
+  })();
+
   /* Появления */
   $$('[data-reveal]').forEach(function (el) {
     gsap.to(el, {

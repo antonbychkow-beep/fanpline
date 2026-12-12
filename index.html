@@ -11,6 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oswald:wght@500&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/img/hero-line.webp">
 <link rel="stylesheet" href="assets/css/main.css">
+<link rel="stylesheet" href="assets/css/flow.css">
 </head>
 <body>
 
@@ -213,6 +214,69 @@
         </div>
         <a class="btn btn--lime btn--sm" href="https://fanpline.ru/shop/" data-magnetic><span>Весь каталог</span><svg class="ic ic--16"><use href="#i-arrow"/></svg></a>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2a. Иммерсивная сцена «От бревна до фанеры» (закреплённый горизонтальный скролл) -->
+<section class="flow" data-flow aria-label="Как делают фанеру">
+  <div class="flow__pin">
+    <div class="container flow__head">
+      <div>
+        <span class="eyebrow c-green">Технологическая цепочка</span>
+        <h2 class="h2">От&nbsp;бревна <br>до&nbsp;листа фанеры</h2>
+      </div>
+      <div class="flow__counter"><b data-flow-count>01</b><span>/ 07</span></div>
+    </div>
+    <div class="flow__track" data-flow-track>
+      <article class="flow__panel">
+        <span class="flow__num" aria-hidden="true">01</span>
+        <div class="flow__img"><img src="assets/img/sawline.webp" width="1400" height="840" alt="Линия раскряжевки" loading="lazy"></div>
+        <div class="flow__cap"><b>Раскряжевка</b><p>Бревно распиливают на&nbsp;чураки нужной длины</p></div>
+      </article>
+      <article class="flow__panel">
+        <span class="flow__num" aria-hidden="true">02</span>
+        <div class="flow__img"><img src="assets/img/debarker.webp" width="1400" height="684" alt="Окорочный станок" loading="lazy"></div>
+        <div class="flow__cap"><b>Окорка</b><p>Снимаем кору, чтобы нож лущильного станка не&nbsp;тупился</p></div>
+      </article>
+      <article class="flow__panel">
+        <span class="flow__num" aria-hidden="true">03</span>
+        <div class="flow__img"><img src="assets/img/lathe.webp" width="1400" height="732" alt="Лущильный станок" loading="lazy"></div>
+        <div class="flow__cap"><b>Лущение</b><p>Чурак вращается, нож снимает непрерывную ленту шпона</p></div>
+      </article>
+      <article class="flow__panel">
+        <span class="flow__num" aria-hidden="true">04</span>
+        <div class="flow__img"><img src="assets/img/dryer.webp" width="770" height="981" alt="Сушилка шпона" loading="lazy"></div>
+        <div class="flow__cap"><b>Сушка</b><p>Шпон сушат до&nbsp;влажности 6–8&nbsp;% и&nbsp;сортируют по&nbsp;качеству</p></div>
+      </article>
+      <article class="flow__panel">
+        <span class="flow__num" aria-hidden="true">05</span>
+        <div class="flow__img"><img src="assets/img/glue.webp" width="1400" height="771" alt="Клеенаносящий станок" loading="lazy"></div>
+        <div class="flow__cap"><b>Клеенанесение</b><p>Листы покрывают клеем и&nbsp;собирают в&nbsp;пакет крест-накрест</p></div>
+      </article>
+      <article class="flow__panel">
+        <span class="flow__num" aria-hidden="true">06</span>
+        <div class="flow__img"><img src="assets/img/press.webp" width="1316" height="950" alt="Пресс для фанеры" loading="lazy"></div>
+        <div class="flow__cap"><b>Прессование</b><p>Горячий пресс превращает пакет шпона в&nbsp;прочную фанеру</p></div>
+      </article>
+      <article class="flow__panel">
+        <span class="flow__num" aria-hidden="true">07</span>
+        <div class="flow__img"><img src="assets/img/sander.webp" width="885" height="957" alt="Шлифовальный станок" loading="lazy"></div>
+        <div class="flow__cap"><b>Шлифование</b><p>Финишная шлифовка&nbsp;— и&nbsp;лист готов к&nbsp;отгрузке</p></div>
+      </article>
+    </div>
+    <div class="flow__line">
+      <div class="flow__material" aria-hidden="true">
+        <svg class="flow__mat is-on" viewBox="0 0 260 110"><g><rect x="18" y="38" width="216" height="52" rx="26" fill="#7a5230"/><path d="M40 46h150M52 58h170M36 70h120M60 82h150" stroke="#5b3a1f" stroke-width="3" stroke-linecap="round"/><ellipse cx="226" cy="64" rx="18" ry="26" fill="#e3c38d" stroke="#5b3a1f" stroke-width="3"/><ellipse cx="226" cy="64" rx="11" ry="16" fill="none" stroke="#b98d52" stroke-width="2"/><ellipse cx="226" cy="64" rx="4" ry="6" fill="#b98d52"/></g></svg>
+        <svg class="flow__mat" viewBox="0 0 260 110"><g><rect x="70" y="36" width="130" height="56" rx="28" fill="#e9cf9f"/><path d="M90 48h80M84 62h100M92 76h70" stroke="#c9a46a" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="190" cy="64" rx="19" ry="28" fill="#f1dcb2" stroke="#b98d52" stroke-width="3"/><ellipse cx="190" cy="64" rx="11" ry="17" fill="none" stroke="#c9a46a" stroke-width="2"/><ellipse cx="190" cy="64" rx="4" ry="6" fill="#c9a46a"/><path d="M40 92l14-6M30 92l10-10M56 92l6-12" stroke="#7a5230" stroke-width="4" stroke-linecap="round"/></g></svg>
+        <svg class="flow__mat" viewBox="0 0 260 110"><g><path d="M120 88H250V82H128z" fill="#ecd5a6" stroke="#c9a46a" stroke-width="1.5"/><circle cx="96" cy="62" r="28" fill="#f1dcb2" stroke="#b98d52" stroke-width="3"/><circle cx="96" cy="62" r="17" fill="none" stroke="#c9a46a" stroke-width="2"/><circle cx="96" cy="62" r="6" fill="#b98d52"/><path d="M96 90h32" stroke="#b98d52" stroke-width="3"/></g></svg>
+        <svg class="flow__mat" viewBox="0 0 260 110"><g><rect x="40" y="80" width="180" height="7" rx="2" fill="#efd9ae"/><rect x="46" y="70" width="180" height="7" rx="2" fill="#e8cd98"/><rect x="36" y="60" width="180" height="7" rx="2" fill="#f1dcb2"/><rect x="44" y="50" width="180" height="7" rx="2" fill="#e5c993"/><path d="M90 40c4-8-4-12 0-20M130 40c4-8-4-12 0-20M170 40c4-8-4-12 0-20" stroke="#9aa59a" stroke-width="2.5" fill="none" stroke-linecap="round"/></g></svg>
+        <svg class="flow__mat" viewBox="0 0 260 110"><g><rect x="40" y="80" width="180" height="7" rx="2" fill="#efd9ae"/><rect x="40" y="76" width="180" height="3" fill="#78D020" opacity=".7"/><rect x="40" y="68" width="180" height="7" rx="2" fill="#d9b77c"/><rect x="40" y="64" width="180" height="3" fill="#78D020" opacity=".7"/><rect x="40" y="56" width="180" height="7" rx="2" fill="#efd9ae"/><rect x="40" y="52" width="180" height="3" fill="#78D020" opacity=".7"/><rect x="40" y="44" width="180" height="7" rx="2" fill="#d9b77c"/></g></svg>
+        <svg class="flow__mat" viewBox="0 0 260 110"><g><path d="M30 60L60 44H236L206 60z" fill="#e9cf9f"/><rect x="30" y="60" width="176" height="28" fill="#d6b47a"/><path d="M206 60l30-16v28l-30 16z" fill="#c29b5e"/><path d="M30 66h176M30 72h176M30 78h176M30 84h176" stroke="#a87c43" stroke-width="1.6"/><path d="M60 50h120M80 54h100" stroke="#d2b07a" stroke-width="2" stroke-linecap="round"/></g></svg>
+        <svg class="flow__mat" viewBox="0 0 260 110"><g><path d="M30 60L60 44H236L206 60z" fill="#f3e0b8"/><rect x="30" y="60" width="176" height="28" fill="#e0c18a"/><path d="M206 60l30-16v28l-30 16z" fill="#c9a46a"/><path d="M30 66h176M30 72h176M30 78h176M30 84h176" stroke="#b38a50" stroke-width="1.6"/><path d="M90 48l40 0M150 50l30 0" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/><path d="M226 22l4 8 8 4-8 4-4 8-4-8-8-4 8-4z" fill="#78D020"/></g></svg>
+      </div>
+      <div class="flow__belt" aria-hidden="true"><span></span></div>
+      <ol class="flow__dots"><li><button type="button" data-flow-dot="0"><i></i><span>Раскряжевка</span></button></li><li><button type="button" data-flow-dot="1"><i></i><span>Окорка</span></button></li><li><button type="button" data-flow-dot="2"><i></i><span>Лущение</span></button></li><li><button type="button" data-flow-dot="3"><i></i><span>Сушка</span></button></li><li><button type="button" data-flow-dot="4"><i></i><span>Клеенанесение</span></button></li><li><button type="button" data-flow-dot="5"><i></i><span>Прессование</span></button></li><li><button type="button" data-flow-dot="6"><i></i><span>Шлифование</span></button></li></ol>
     </div>
   </div>
 </section>
