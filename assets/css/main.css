@@ -576,6 +576,13 @@ main { overflow-x: clip; }
 .footer__links { display: flex; gap: 32px; }
 .footer__bottom a { transition: color .3s; }
 .footer__bottom a:hover { color: var(--lime); }
+/* подчёркивание ссылок подвала на ховере */
+.footer__col a:not(.pill), .footer__bottom a { position: relative; }
+.footer__col a:not(.pill)::after, .footer__bottom a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 1px; background: currentColor;
+  transform: scaleX(0); transform-origin: right; transition: transform .45s var(--ease);
+}
+.footer__col a:not(.pill):hover::after, .footer__bottom a:hover::after { transform: scaleX(1); transform-origin: left; }
 .footer__wordmark {
   position: relative; height: .9em; overflow: hidden;
   font-weight: 700; font-size: min(272px, 19.2vw); line-height: 1; letter-spacing: -.02em;

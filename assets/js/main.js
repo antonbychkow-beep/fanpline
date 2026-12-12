@@ -231,13 +231,51 @@
 
   /* ---------- Форма заявки (демо). В WordPress — CF7/WPForms ---------- */
   var form = $('[data-form]');
+
+  /* Маска телефона: +7 (999) 123-45-67 */
+  function phoneMask(input) {
+    /* цифры номера с кодом страны 7; набранные первыми 8 или 7 считаются кодом страны */
+    function digits(v) {
+      var d = v.replace(/\D/g, '');
+      var local = /^\s*\+7/.test(v) ? d.slice(1) : d;
+      if (/^[78]/.test(local) && (local.length === 1 || local.length === 11)) local = local.slice(1);
+      return local ? ('7' + local).slice(0, 11) : (/^\s*\+7/.test(v) ? '7' : '');
+    }
+    function format(d) {
+      if (!d) return '';
+      var r = '+7';
+      if (d.length > 1) r += ' (' + d.slice(1, 4);
+      if (d.length >= 4) r += ')';
+      if (d.length > 4) r += ' ' + d.slice(4, 7);
+      if (d.length > 7) r += '-' + d.slice(7, 9);
+      if (d.length > 9) r += '-' + d.slice(9, 11);
+      return r;
+    }
+    input.addEventListener('input', function () {
+      var atEnd = input.selectionStart === input.value.length;
+      input.value = format(digits(input.value));
+      if (atEnd) input.setSelectionRange(input.value.length, input.value.length);
+    });
+    input.addEventListener('focus', function () { if (!input.value) input.value = '+7 ('; });
+    input.addEventListener('blur', function () { if (digits(input.value).length <= 1) input.value = ''; });
+    input.addEventListener('keydown', function (e) {
+      /* Backspace по скобке/пробелу/дефису удаляет цифру перед ним */
+      if (e.key === 'Backspace' && input.selectionStart === input.selectionEnd && input.selectionStart === input.value.length) {
+        var d = digits(input.value);
+        if (/[^\d]$/.test(input.value) && d.length > 1) { e.preventDefault(); input.value = format(d.slice(0, -1)); }
+      }
+    });
+    input.isComplete = function () { return digits(input.value).length === 11; };
+  }
+  $$('input[type="tel"]').forEach(phoneMask);
+
   if (form) {
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var ok = true;
       $$('.field', form).forEach(function (f) {
         var input = $('input', f);
-        var bad = input.required && !input.value.trim();
+        var bad = !!((input.required && !input.value.trim()) || (input.isComplete && input.value && !input.isComplete()));
         f.classList.toggle('is-error', bad);
         if (bad) ok = false;
       });
@@ -339,7 +377,7 @@
 
   /* Заявка: годовые кольца, параллакс */
   gsap.to('.lead__rings--lg', { rotate: -25, y: -60, ease: 'none', scrollTrigger: { trigger: '.lead', start: 'top bottom', end: 'bottom top', scrub: true } });
-  gsap.to('.lead__rings--sm', { rotate: 40, y: 40, ease: 'none', scrollTrigger: { trigger: '.lead', start: 'top bottom', end: 'bottom top', scrub: true } });
+  gsap.to('.lead__rings--sm', { rotate: 160, y: 110, ease: 'none', scrollTrigger: { trigger: '.lead', start: 'top bottom', end: 'bottom top', scrub: true } });
 
   window.addEventListener('load', function () { ST.refresh(); });
   var rt;
