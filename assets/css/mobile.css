@@ -30,9 +30,8 @@
 /* Hero */
 .hero { height: auto; padding: 18px 0 0; }
 .hero__inner { height: auto; display: flex; flex-direction: column; }
-.hero__wordmark { position: static; height: auto; font-size: 19.4vw; line-height: 0.95; letter-spacing: -.04em; margin: 0 0 18px; }
+.hero__wordmark { position: static; height: auto; font-size: 19vw; line-height: 0.95; letter-spacing: -.03em; margin: 0 0 18px; }
 .hero__word { position: static; left: 0; }
-.hero__word--glow { display: none; }
 .hero__row { position: static; flex-direction: column; gap: 16px; }
 .hero__title { width: auto; font-size: 34px; line-height: 40px; }
 .hero__aside { flex-direction: column; gap: 18px; align-items: stretch; padding-top: 0; }
@@ -135,7 +134,6 @@
 .footer__bottom { padding: 18px 0; font-size: 12px; gap: 12px; }
 .footer__wordmark { height: 60px; font-size: 19.4vw; line-height: 0.95; letter-spacing: -.04em; }
 .footer__word { left: -2px; }
-.footer__word--glow { display: none; }
 .footer__col a:hover { transform: none; }
 
 /* Сцена «От бревна до фанеры» */

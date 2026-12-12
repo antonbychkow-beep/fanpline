@@ -98,24 +98,7 @@
     $$('a', mmenu).forEach(function (a) { a.addEventListener('click', function () { toggleMenu(false); }); });
   }
 
-  /* ---------- Курсор-пила над плитками ---------- */
-  var cursor = $('.cursor');
-  if (finePointer && cursor) {
-    var cx = 0, cy = 0, tx = 0, ty = 0;
-    window.addEventListener('pointermove', function (e) { tx = e.clientX; ty = e.clientY; }, { passive: true });
-    (function loop() {
-      cx += (tx - cx) * 0.22; cy += (ty - cy) * 0.22;
-      cursor.style.left = cx + 'px';
-      cursor.style.top = cy + 'px';
-      requestAnimationFrame(loop);
-    })();
-    $$('[data-cursor="saw"]').forEach(function (el) {
-      el.addEventListener('pointerenter', function () { cursor.classList.add('is-on'); });
-      el.addEventListener('pointerleave', function () { cursor.classList.remove('is-on'); });
-    });
-  }
-
-  /* ---------- Плитки: 3D-наклон, древесина под курсором, параллакс станка ---------- */
+  /* ---------- Плитки: мягкий 3D-наклон, линии под курсором, параллакс станка ---------- */
   if (finePointer && !reduce) {
     $$('[data-tilt]').forEach(function (tile) {
       var media = $('.tile__media', tile);
@@ -154,7 +137,7 @@
     });
 
     /* «прожектор» линий годовых колец на карточках и строках */
-    $$('.service__card, .more, .product__image, .adv__row').forEach(function (el) {
+    $$('.service__card, .more, .product__image').forEach(function (el) {
       el.addEventListener('pointermove', function (e) {
         var r = el.getBoundingClientRect();
         el.style.setProperty('--px', (e.clientX - r.left) + 'px');
@@ -163,38 +146,74 @@
     });
   }
 
-  /* ---------- Прожектор древесины в словах FANPLINE (герой и подвал) ---------- */
-  function woodSpot(zone, mark, radius, cssX, cssY, cssR) {
-    if (!zone || !mark) return;
-    var cur = { r: 0 }, goal = { x: 0, y: 0, r: 0 }, pos = { x: 0, y: 0 }, running = false;
+  /* ---------- Слово FANPLINE: буквы как листы фанеры ----------
+     Каждая буква получает «торец» из слоёв шпона (стек text-shadow).
+     Под курсором буквы приподнимаются: слоёв больше, торец уходит от курсора
+     и окрашивается в фирменные зелёные. Без курсора — лёгкий рельеф. */
+  function plyWord(el, opt) {
+    if (!el) return;
+    var text = el.textContent;
+    el.textContent = '';
+    var letters = text.split('').map(function (ch) {
+      var s = document.createElement('span');
+      s.className = 'ch';
+      s.textContent = ch;
+      el.appendChild(s);
+      return { el: s, d: opt.rest, gx: 0.55, gy: 0.85, x: 0.55, y: 0.85, t: 0, gt: 0, gd: opt.rest };
+    });
+    function mix(a, b, t) { return 'rgb(' + [0, 1, 2].map(function (i) { return Math.round(a[i] + (b[i] - a[i]) * t); }).join(',') + ')'; }
+    function shadow(L) {
+      var n = Math.max(0, Math.round(L.d)), out = [];
+      for (var i = 1; i <= n; i++) {
+        var odd = i % 2 === 1;
+        var c = mix(odd ? opt.restA : opt.restB, odd ? opt.hotA : opt.hotB, L.t);
+        out.push((L.x * i * opt.step).toFixed(1) + 'px ' + (L.y * i * opt.step).toFixed(1) + 'px 0 ' + c);
+      }
+      return out.join(',') || 'none';
+    }
+    function paintAll() { letters.forEach(function (L) { L.el.style.textShadow = shadow(L); }); }
+    paintAll();
+    if (!finePointer || reduce) return;
+    var zone = opt.zone || el, running = false;
     function tick() {
-      pos.x += (goal.x - pos.x) * 0.16;
-      pos.y += (goal.y - pos.y) * 0.16;
-      cur.r += (goal.r - cur.r) * 0.1;
-      mark.style.setProperty(cssX, pos.x + 'px');
-      mark.style.setProperty(cssY, pos.y + 'px');
-      mark.style.setProperty(cssR, cur.r + 'px');
-      if (Math.abs(goal.r - cur.r) > 0.5 || Math.abs(goal.x - pos.x) > 0.5 || Math.abs(goal.y - pos.y) > 0.5) requestAnimationFrame(tick);
-      else running = false;
+      var moving = false;
+      letters.forEach(function (L) {
+        L.d += (L.gd - L.d) * 0.14; L.t += (L.gt - L.t) * 0.14;
+        L.x += (L.gx - L.x) * 0.18; L.y += (L.gy - L.y) * 0.18;
+        if (Math.abs(L.gd - L.d) > 0.05 || Math.abs(L.gt - L.t) > 0.01 || Math.abs(L.gx - L.x) > 0.01 || Math.abs(L.gy - L.y) > 0.01) moving = true;
+      });
+      paintAll();
+      if (moving) requestAnimationFrame(tick); else running = false;
     }
     function kick() { if (!running) { running = true; requestAnimationFrame(tick); } }
     zone.addEventListener('pointermove', function (e) {
-      var r = mark.getBoundingClientRect();
-      goal.x = e.clientX - r.left;
-      goal.y = e.clientY - r.top;
-      if (cur.r < 1) { pos.x = goal.x; pos.y = goal.y; }
-      goal.r = radius;
+      letters.forEach(function (L) {
+        var r = L.el.getBoundingClientRect();
+        var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+        var dx = cx - e.clientX, dy = cy - e.clientY, dist = Math.hypot(dx, dy) || 1;
+        var f = Math.max(0, 1 - dist / opt.radius);
+        f = f * f * (3 - 2 * f); // smoothstep
+        L.gd = opt.rest + f * (opt.max - opt.rest);
+        L.gt = f;
+        // торец уходит от курсора; вблизи — направление по вектору, вдали — по умолчанию
+        L.gx = 0.55 + ((dx / dist) - 0.55) * f;
+        L.gy = 0.85 + ((dy / dist) * 0.6 + 0.4 - 0.85) * f;
+      });
       kick();
     });
-    zone.addEventListener('pointerleave', function () { goal.r = 0; kick(); });
+    zone.addEventListener('pointerleave', function () {
+      letters.forEach(function (L) { L.gd = opt.rest; L.gt = 0; L.gx = 0.55; L.gy = 0.85; });
+      kick();
+    });
   }
-  if (finePointer) {
-    var hero = $('[data-hero]');
-    woodSpot(hero, $('.hero__wordmark'), 230, '--mx', '--my', '--rr');
-    var footer = $('[data-footer]');
-    woodSpot(footer, footer, 420, '--fx', '--fy', '--fr');
-    woodSpot(footer, $('.footer__wordmark'), 260, '--mx', '--my', '--rr');
-  }
+  plyWord($('.hero__word'), {
+    zone: $('[data-hero]'), rest: 3, max: 14, step: 1.6, radius: 420,
+    restA: [216, 221, 208], restB: [202, 208, 192], hotA: [120, 208, 32], hotB: [20, 145, 74]
+  });
+  plyWord($('.footer__word'), {
+    zone: $('[data-footer]'), rest: 0, max: 12, step: 1.6, radius: 380,
+    restA: [24, 52, 34], restB: [20, 44, 29], hotA: [120, 208, 32], hotB: [20, 145, 74]
+  });
 
   /* ---------- Избранное ---------- */
   var favCount = $('[data-fav-count]');
@@ -236,25 +255,15 @@
   if (window.ScrollTrigger) gsap.registerPlugin(window.ScrollTrigger);
   var ST = window.ScrollTrigger;
 
-  /* Интро героя */
+  /* Интро героя: слово поднимается, заголовок проявляется. Станок стоит на месте при скролле */
   var intro = gsap.timeline({ defaults: { ease: 'expo.out' } });
   intro
-    .from('.hero__wordmark', { clipPath: 'inset(100% 0 0 0)', yPercent: 18, duration: 1.5 })
+    .from('.hero__word .ch', { yPercent: 40, opacity: 0, duration: 1.3, stagger: 0.05 })
     .from('.hero__title .line > span', { yPercent: 110, duration: 1.1, stagger: 0.1 }, 0.25)
-    .from('[data-hero-fade]', { y: 24, opacity: 0, duration: 1, stagger: 0.1 }, 0.55)
-    .from('.hero__machine img', { xPercent: 14, opacity: 0, duration: 1.6 }, 0.35);
+    .from('[data-hero-fade]', { opacity: 0, duration: 1, stagger: 0.1 }, 0.55)
+    .from('.hero__machine img', { opacity: 0, duration: 1.4 }, 0.35);
 
   if (!ST) return;
-
-  /* Скролл-сцена героя */
-  gsap.to('.hero__machine', {
-    yPercent: 14, xPercent: -4, ease: 'none',
-    scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
-  });
-  gsap.to('.hero__wordmark', {
-    yPercent: -30, opacity: 0.25, ease: 'none',
-    scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
-  });
 
   /* Сцена «От бревна до листа фанеры»: закреплённый горизонтальный проход по линии */
   (function flowScene() {
@@ -305,36 +314,10 @@
     });
   })();
 
-  /* Появления */
-  $$('[data-reveal]').forEach(function (el) {
-    gsap.to(el, {
-      opacity: 1, y: 0, duration: 1.1, ease: 'expo.out',
-      scrollTrigger: { trigger: el, start: 'top 88%' }
-    });
-  });
-  ST.batch('[data-reveal-card]', {
-    start: 'top 90%',
-    onEnter: function (els) {
-      gsap.to(els, { opacity: 1, y: 0, duration: 1.1, stagger: 0.1, ease: 'expo.out', clearProps: 'transform',
-        onComplete: function () { els.forEach(function (el) { el.classList.add('is-in'); }); } });
-    }
-  });
-
-  /* Бенто: плитки «собираются» */
-  gsap.from('.bento > *', {
-    y: 60, opacity: 0, scale: 0.96, duration: 1.1, ease: 'expo.out', stagger: 0.07,
-    clearProps: 'transform,opacity',
-    scrollTrigger: { trigger: '.bento', start: 'top 85%' }
-  });
-
   /* Инжиниринг: куб вращается, шестигранники «чертятся» */
   gsap.to('.eng__cube', {
     rotate: 120, y: -120, ease: 'none',
     scrollTrigger: { trigger: '.eng', start: 'top bottom', end: 'bottom top', scrub: true }
-  });
-  gsap.from('.step', {
-    y: 30, opacity: 0, duration: 1, ease: 'expo.out', stagger: 0.09,
-    scrollTrigger: { trigger: '.steps', start: 'top 82%' }
   });
   $$('.step__hex').forEach(function (h, i) {
     h.style.setProperty('--dash', 140);
@@ -344,21 +327,13 @@
     });
   });
 
-  /* Преимущества: строки въезжают */
-  gsap.from('.adv__row', {
-    x: -40, opacity: 0, duration: 1, ease: 'expo.out', stagger: 0.1,
-    scrollTrigger: { trigger: '.adv__list', start: 'top 85%' }
-  });
-
   /* Заявка: кубы параллакс */
   gsap.to('.lead__cube--lg', { rotate: -40, y: -80, ease: 'none', scrollTrigger: { trigger: '.lead', start: 'top bottom', end: 'bottom top', scrub: true } });
   gsap.to('.lead__cube--sm', { rotate: 60, y: 60, ease: 'none', scrollTrigger: { trigger: '.lead', start: 'top bottom', end: 'bottom top', scrub: true } });
 
-  /* Подвал: слово выезжает снизу */
-  gsap.from('.footer__wordmark > .footer__word', {
-    yPercent: 45, opacity: 0, duration: 1.4, ease: 'expo.out', clearProps: 'transform,opacity',
-    scrollTrigger: { trigger: '.footer__wordmark', start: 'top bottom' }
-  });
-
   window.addEventListener('load', function () { ST.refresh(); });
+  var rt;
+  $$('img[loading="lazy"]').forEach(function (img) {
+    if (!img.complete) img.addEventListener('load', function () { clearTimeout(rt); rt = setTimeout(function () { ST.refresh(); }, 150); });
+  });
 })();
