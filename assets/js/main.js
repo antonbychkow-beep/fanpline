@@ -84,6 +84,20 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
+  /* ---------- Мобильное меню ---------- */
+  var burgerBtn = $('[data-burger]'), mmenu = $('[data-mmenu]');
+  if (burgerBtn && mmenu) {
+    var toggleMenu = function (open) {
+      burgerBtn.setAttribute('aria-expanded', open);
+      mmenu.classList.toggle('is-open', open);
+      mmenu.setAttribute('aria-hidden', !open);
+      document.body.classList.toggle('is-locked', open);
+      if (lenis) { if (open) lenis.stop(); else lenis.start(); }
+    };
+    burgerBtn.addEventListener('click', function () { toggleMenu(burgerBtn.getAttribute('aria-expanded') !== 'true'); });
+    $$('a', mmenu).forEach(function (a) { a.addEventListener('click', function () { toggleMenu(false); }); });
+  }
+
   /* ---------- Курсор-пила над плитками ---------- */
   var cursor = $('.cursor');
   if (finePointer && cursor) {

@@ -12,6 +12,7 @@
 <link rel="preload" as="image" href="assets/img/hero-line.webp">
 <link rel="stylesheet" href="assets/css/main.css">
 <link rel="stylesheet" href="assets/css/flow.css">
+<link rel="stylesheet" href="assets/css/mobile.css" media="(max-width: 760px)">
 </head>
 <body>
 
@@ -72,9 +73,25 @@
         <svg class="ic ic--18"><use href="#i-heart"/></svg><span class="fav-btn__count" data-fav-count>0</span>
       </a>
       <a class="btn btn--green btn--sm" href="#lead" data-magnetic><span>Оставить заявку</span></a>
+      <button class="burger" type="button" aria-label="Меню" aria-expanded="false" data-burger><i></i><i></i></button>
     </div>
   </div>
 </header>
+
+<!-- Мобильное меню -->
+<div class="mmenu" data-mmenu aria-hidden="true">
+  <nav class="mmenu__nav">
+    <a href="https://fanpline.ru/shop/">Каталог</a>
+    <a href="#engineering">Инжиниринг</a>
+    <a href="#service">Доставка и&nbsp;оплата</a>
+    <a href="https://fanpline.ru/about/">О&nbsp;компании</a>
+    <a href="https://fanpline.ru/contact/">Контакты</a>
+  </nav>
+  <div class="mmenu__foot">
+    <a class="mmenu__phone" href="tel:+78002500851">+7 800 250 08 51</a>
+    <a class="btn btn--lime" href="#lead"><span>Оставить заявку</span></a>
+  </div>
+</div>
 <!-- ============ /header.php ============ -->
 
 <main>

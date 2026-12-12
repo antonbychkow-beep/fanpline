@@ -663,44 +663,23 @@ main { overflow-x: clip; }
 .js [data-reveal], .js [data-reveal-card] { opacity: 0; transform: translateY(36px); }
 .js [data-reveal-card]:not(.is-in) { transition-property: box-shadow, border-color; }
 
-/* ---------- Адаптив: базовый (мобильный макет позже) ---------- */
+/* ---------- Планшет ---------- */
 @media (max-width: 1380px) {
   .nav { gap: 20px; }
   .search { width: 180px; }
-  .hero__machine { left: auto; right: 0; }
 }
 @media (max-width: 1200px) {
   :root { --pad: 32px; }
   .nav { display: none; }
-  .hero__wordmark, .footer__wordmark { font-size: 20vw; }
-  .hero__row { flex-direction: column; gap: 24px; }
-  .hero__machine { width: 60vw; top: 420px; height: auto; }
-  .hero { height: 720px; }
-  .hero__veneer { top: 830px; }
-  .eng__inner, .lead__box { flex-direction: column; gap: 48px; }
+  .burger { display: grid !important; }
   .products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .eng__inner, .lead__box { flex-direction: column; gap: 48px; }
   .footer__cols { flex-wrap: wrap; }
   .adv__name { width: 380px; }
-}
-@media (max-width: 760px) {
-  :root { --pad: 18px; }
-  .topbar__group--msg, .topbar__muted, .search, .header .btn { display: none; }
-  .h2 { font-size: 32px; line-height: 38px; }
-  .hero { height: auto; padding: 120px 0 280px; }
-  .hero__row { position: static; }
-  .hero__title { font-size: 36px; line-height: 42px; width: auto; }
+  .hero__wordmark, .footer__wordmark { font-size: 20vw; line-height: 16vw; letter-spacing: -.02em; }
+  .hero__machine { left: auto; right: 0; width: 62vw; }
+  .hero__title { width: 52vw; }
   .hero__aside { flex-direction: column; gap: 20px; }
-  .hero__machine { width: 92vw; top: auto; bottom: -60px; }
-  .hero__veneer { display: none; }
-  .cats { padding-top: 110px; }
-  .bento { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-rows: 260px; }
-  .tile--xl, .tile--sm { grid-column: auto; grid-row: auto; }
-  .more { grid-row: auto; flex-direction: column; align-items: flex-start; }
-  .products, .service__grid, .steps { grid-template-columns: 1fr; }
-  .eng__intro, .form, .lead__text p { width: 100%; }
-  .adv__row { flex-direction: column; align-items: flex-start; gap: 12px; }
-  .lead__box { padding: 36px 22px; }
-  .lead__title { font-size: 34px; line-height: 40px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -708,3 +687,31 @@ main { overflow-x: clip; }
   .js [data-reveal], .js [data-reveal-card] { opacity: 1; transform: none; }
 }
 .hero__word--wood .ch, .footer__word--wood .ch { display: inline-block; }
+
+/* ---------- Бургер и мобильное меню ---------- */
+.burger { display: none; position: relative; width: 46px; height: 46px; border-radius: 50%; background: var(--dark); place-items: center; }
+.burger i { position: absolute; left: 14px; right: 14px; height: 2px; background: #fff; border-radius: 2px; transition: transform .4s var(--ease-o), top .4s var(--ease-o); }
+.burger i:nth-child(1) { top: 18px; }
+.burger i:nth-child(2) { top: 26px; }
+.burger[aria-expanded="true"] i:nth-child(1) { top: 22px; transform: rotate(45deg); }
+.burger[aria-expanded="true"] i:nth-child(2) { top: 22px; transform: rotate(-45deg); }
+.mmenu {
+  position: fixed; inset: 0; z-index: 90; background: var(--dark); color: #fff;
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 130px var(--pad) 32px;
+  clip-path: circle(0 at calc(100% - 40px) 40px);
+  visibility: hidden;
+  transition: clip-path .7s var(--ease), visibility 0s .7s;
+}
+.mmenu.is-open { clip-path: circle(150% at calc(100% - 40px) 40px); visibility: visible; transition-delay: 0s; }
+.mmenu__nav { display: grid; gap: 6px; }
+.mmenu__nav a { font-family: var(--ff-head); font-size: 38px; line-height: 1.25; text-transform: uppercase; opacity: 0; transform: translateY(24px); transition: opacity .5s, transform .6s var(--ease-o), color .3s; }
+.mmenu.is-open .mmenu__nav a { opacity: 1; transform: none; }
+.mmenu.is-open .mmenu__nav a:nth-child(2) { transition-delay: .06s; }
+.mmenu.is-open .mmenu__nav a:nth-child(3) { transition-delay: .12s; }
+.mmenu.is-open .mmenu__nav a:nth-child(4) { transition-delay: .18s; }
+.mmenu.is-open .mmenu__nav a:nth-child(5) { transition-delay: .24s; }
+.mmenu__nav a:hover { color: var(--lime); }
+.mmenu__foot { display: grid; gap: 18px; justify-items: start; }
+.mmenu__phone { font-size: 22px; font-weight: 600; }
+body.is-locked { overflow: hidden; }

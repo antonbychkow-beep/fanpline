@@ -1,0 +1,163 @@
+/* =========================================================
+   Мобильная версия главной (макет Figma «Главная — мобильная (390)»)
+   Подключается только при max-width: 760px
+   ========================================================= */
+:root { --pad: 16px; }
+.h2 { font-size: 28px; line-height: 34px; }
+.btn { height: 50px; }
+
+/* Топбар / шапка */
+.topbar__inner { padding-top: 9px; padding-bottom: 9px; }
+.topbar__group--msg { display: flex; gap: 14px; }
+.topbar__group--msg .topbar__msg { font-size: 12px; color: var(--lime); }
+.topbar__group--msg svg { display: none; }
+.topbar__group:first-child .topbar__muted, .topbar__group:first-child .topbar__phone svg { display: none; }
+.topbar__phone { font-size: 13px; }
+.header__inner { padding-top: 12px; padding-bottom: 12px; gap: 12px; }
+.logo__mark { width: 40px; height: 42px; }
+.logo__text { font-size: 20px; }
+.header__actions { gap: 8px; }
+.header .btn, .header .search { display: none; }
+.fav-btn, .burger { height: 42px; }
+.fav-btn { padding: 0 14px; }
+.burger { width: 42px; }
+.burger i { left: 12px; right: 12px; }
+.burger i:nth-child(1) { top: 16px; }
+.burger i:nth-child(2) { top: 24px; }
+.burger[aria-expanded="true"] i:nth-child(1), .burger[aria-expanded="true"] i:nth-child(2) { top: 20px; }
+.cursor { display: none; }
+
+/* Hero */
+.hero { height: auto; padding: 18px 0 0; }
+.hero__shavings { display: none; }
+.hero__inner { height: auto; display: flex; flex-direction: column; }
+.hero__wordmark { position: static; height: auto; font-size: 19.4vw; line-height: 0.95; letter-spacing: -.04em; margin: 0 0 18px; }
+.hero__word { position: static; left: 0; }
+.hero__word--wood { display: none; }
+.hero__row { position: static; flex-direction: column; gap: 16px; }
+.hero__title { width: auto; font-size: 34px; line-height: 40px; }
+.hero__aside { flex-direction: column; gap: 18px; align-items: stretch; padding-top: 0; }
+.hero__lead { width: auto; font-size: 15px; line-height: 22px; }
+.hero__aside .btn { justify-content: center; }
+.hero__machine { position: relative; left: auto; right: auto; top: auto; width: calc(100% + 32px); height: auto; margin: 14px -16px 0; z-index: 1; }
+.hero__machine img { height: auto; object-fit: contain; }
+.hero__veneer { position: relative; top: auto; right: auto; left: auto; width: 100%; height: 44px; margin-top: 28px; z-index: 2; }
+.hero__veneer span { font-size: 12px; }
+
+/* Каталог */
+.cats { padding: 48px 0 56px; }
+.section-head--center { gap: 12px; margin-bottom: 28px; }
+.section-head__sub { width: auto; font-size: 15px; line-height: 22px; }
+.bento { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: auto; gap: 16px; }
+.tile { height: 200px; }
+.tile--xl { grid-column: 1 / -1; grid-row: auto; height: 250px; }
+.more { height: auto; }
+.tile--sm { grid-column: auto; }
+.tile__stage { left: 12px; right: 12px; top: 12px; bottom: 62px; }
+.tile__meta { left: 14px; bottom: 14px; }
+.tile__meta b { font-size: 14px; line-height: 18px; max-width: 110px; }
+.tile--xl .tile__meta b { font-size: 16px; line-height: 22px; max-width: none; }
+.tile__meta small { font-size: 12px; }
+.tile__go { right: 12px; bottom: 12px; width: 30px; height: 30px; }
+.tile__frame, .tile__scan, .hotspot { display: none; }
+.tile { transform: none !important; }
+.more { grid-column: 1 / -1; flex-direction: column; align-items: stretch; gap: 16px; padding: 22px 20px; }
+.more__title { font-size: 22px; line-height: 26px; }
+.more__title br { display: none; }
+.pill { height: 34px; padding: 0 12px; font-size: 13px; }
+.more .btn { justify-content: center; }
+
+/* Популярное — свайп-карусель */
+.popular { padding-bottom: 56px; }
+.section-head--row { flex-direction: column; align-items: flex-start; gap: 18px; margin-bottom: 20px; }
+.section-head--row .btn { order: 3; }
+.products { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 calc(var(--pad) * -1); padding: 0 var(--pad) 8px; scrollbar-width: none; }
+.products::-webkit-scrollbar { display: none; }
+.product { flex: none; width: 270px; scroll-snap-align: start; scroll-margin-left: var(--pad); }
+.product:hover { transform: none; }
+.product__image { height: 180px; padding: 15px 18px; }
+.product__image img { left: 18px; top: 15px; width: calc(100% - 36px); height: calc(100% - 30px); }
+.product__body { padding: 16px 16px 18px; gap: 8px; }
+.product__title { font-size: 15px; line-height: 21px; min-height: 63px; }
+.product__price { font-size: 24px; }
+.btn-more { height: 44px; }
+.btn-more i { width: 34px; height: 34px; }
+
+/* Инжиниринг */
+.eng { padding: 56px 0; }
+.eng__cube { width: 300px; height: 300px; left: auto; right: -140px; top: 20px; opacity: .8; }
+.eng__inner { flex-direction: column; gap: 28px; }
+.eng__intro { width: 100%; gap: 16px; }
+.eng__intro .h2 { font-size: 30px; line-height: 36px; }
+.eng__intro .btn { width: 100%; justify-content: center; }
+.eng__intro br { display: none; }
+.eng__text { font-size: 15px; line-height: 23px; }
+.steps { grid-template-columns: 1fr; }
+.step { padding: 18px 0; gap: 16px; }
+.step__text { font-size: 16px; line-height: 22px; }
+.step__hex { width: 40px; height: 46px; }
+
+/* Сервис */
+.service { padding-top: 56px; }
+.service__grid { grid-template-columns: 1fr; gap: 14px; }
+.service__card { padding: 24px 22px 26px; gap: 12px; }
+.service__icon { width: 52px; height: 52px; margin-bottom: 2px; }
+.h3 { font-size: 26px; line-height: 30px; }
+.service__card p { font-size: 15px; line-height: 22px; }
+
+/* Преимущества */
+.adv { padding: 48px 0 56px; }
+.adv__title { margin-bottom: 20px; }
+.adv__row { flex-direction: column; align-items: flex-start; gap: 8px; padding: 22px 0; }
+.adv__name { width: auto; font-size: 18px; line-height: 24px; gap: 12px; }
+.adv__row:hover .adv__name { transform: none; }
+.adv__row p { padding-right: 0; font-size: 15px; line-height: 22px; }
+
+/* Заявка */
+.lead { padding-bottom: 12px; }
+.lead .container { padding: 0 12px; }
+.lead__box { flex-direction: column; gap: 24px; padding: 36px 22px 32px; border-radius: 20px; }
+.lead__cube--lg { width: 230px; height: 230px; left: auto; right: -70px; top: -30px; }
+.lead__cube--sm { display: none; }
+.lead__title { font-size: 32px; line-height: 38px; }
+.lead__title br { display: none; }
+.lead__text { gap: 16px; }
+.lead__text p { width: auto; font-size: 15px; line-height: 22px; }
+.lead__phone { font-size: 20px; }
+.form { width: 100%; gap: 14px; padding-top: 0; }
+.form .btn { align-self: stretch; justify-content: center; }
+.check { font-size: 13px; line-height: 18px; }
+
+/* Подвал */
+.footer { padding-top: 44px; }
+.footer__cols { flex-direction: column; gap: 28px; padding-bottom: 28px; }
+.footer__company, .footer__col--goods, .footer__col--goods2, .footer__col--client, .footer__col--help { width: auto; }
+.footer__col--goods2 { margin-top: -18px; }
+.footer__col--goods2 .footer__head { display: none; }
+.footer__bottom { padding: 18px 0; font-size: 12px; gap: 12px; }
+.footer__wordmark { height: 60px; font-size: 19.4vw; line-height: 0.95; letter-spacing: -.04em; }
+.footer__word { left: -2px; }
+.footer__word--wood { display: none; }
+.footer__col a:hover { transform: none; }
+
+/* Сцена «От бревна до фанеры» */
+.flow__pin { height: 100svh; min-height: 620px; padding: 40px 0 20px; }
+.flow__head .h2 { font-size: 26px; line-height: 30px; }
+.flow__head .eyebrow { font-size: 11px; }
+.flow__counter { white-space: nowrap; gap: 6px; }
+.flow__counter b { font-size: 48px; min-width: 0; }
+.flow__counter span { font-size: 16px; }
+.flow__head { align-items: flex-end; gap: 12px; }
+.flow__track { --pw: 86vw; }
+.flow__panel { padding: 8px 8px 0; }
+.flow__num { font-size: 40vh; }
+.flow__cap b { font-size: 26px; }
+.flow__cap p { font-size: 15px; line-height: 22px; }
+.flow__material { height: 70px; width: 180px; }
+.flow__dots { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; padding: 14px var(--pad) 0; }
+.flow__dots::-webkit-scrollbar { display: none; }
+.flow__dots button { flex: none; }
+.flow__dots span { display: inline; }
+
+/* Ховеры отключаем — на тач-экране нет */
+.tile:hover .tile__media img { transform: none; filter: none; }
