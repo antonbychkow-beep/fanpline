@@ -125,8 +125,8 @@
         var py = (e.clientY - r.top) / r.height;
         tile.style.setProperty('--px', (px * 100) + '%');
         tile.style.setProperty('--py', (py * 100) + '%');
-        tile.style.setProperty('--ry', ((px - 0.5) * 7) + 'deg');
-        tile.style.setProperty('--rx', ((0.5 - py) * 7) + 'deg');
+        tile.style.setProperty('--ry', ((px - 0.5) * 4) + 'deg');
+        tile.style.setProperty('--rx', ((0.5 - py) * 4) + 'deg');
         media.style.setProperty('--mx2', ((px - 0.5) * -14) + 'px');
         media.style.setProperty('--my2', ((py - 0.5) * -10) + 'px');
       });
@@ -153,24 +153,13 @@
       });
     });
 
-    /* «прожектор» древесины на карточках сервиса и блоке «Ещё 9 категорий» */
-    $$('.service__card, .more').forEach(function (el) {
+    /* «прожектор» линий годовых колец на карточках и строках */
+    $$('.service__card, .more, .product__image, .adv__row').forEach(function (el) {
       el.addEventListener('pointermove', function (e) {
         var r = el.getBoundingClientRect();
         el.style.setProperty('--px', (e.clientX - r.left) + 'px');
         el.style.setProperty('--py', (e.clientY - r.top) + 'px');
       });
-    });
-
-    /* магнитные кнопки */
-    $$('[data-magnetic]').forEach(function (b) {
-      b.addEventListener('pointermove', function (e) {
-        var r = b.getBoundingClientRect();
-        var x = e.clientX - r.left - r.width / 2;
-        var y = e.clientY - r.top - r.height / 2;
-        b.style.transform = 'translate(' + x * 0.18 + 'px,' + y * 0.3 + 'px)';
-      });
-      b.addEventListener('pointerleave', function () { b.style.transform = ''; });
     });
   }
 
@@ -206,84 +195,6 @@
     woodSpot(footer, footer, 420, '--fx', '--fy', '--fr');
     woodSpot(footer, $('.footer__wordmark'), 260, '--mx', '--my', '--rr');
   }
-
-  /* ---------- Стружка в герое (canvas) ---------- */
-  (function shavings() {
-    var canvas = $('.hero__shavings');
-    if (!canvas || reduce) return;
-    var ctx = canvas.getContext('2d');
-    var hero = canvas.parentElement;
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var W = 0, H = 0, parts = [], mouse = { x: -999, y: -999, vx: 0, vy: 0 }, visible = true;
-    var colors = ['#C9A46A', '#D9BC86', '#B88A4E', '#E4CFA2', '#A7773F'];
-    function resize() {
-      W = hero.clientWidth; H = hero.clientHeight;
-      canvas.width = W * dpr; canvas.height = H * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-    function spawn(x, y, burst) {
-      parts.push({
-        x: x, y: y,
-        vx: (Math.random() - 0.5) * (burst ? 6 : 0.6) + mouse.vx * 0.15,
-        vy: (Math.random() - 0.8) * (burst ? 5 : 0.4) + mouse.vy * 0.15,
-        r: 4 + Math.random() * 9,
-        w: 1.4 + Math.random() * 2.2,
-        a: Math.random() * Math.PI * 2,
-        va: (Math.random() - 0.5) * 0.12,
-        life: 1,
-        decay: 0.004 + Math.random() * 0.006,
-        c: colors[(Math.random() * colors.length) | 0]
-      });
-      if (parts.length > 160) parts.shift();
-    }
-    resize();
-    window.addEventListener('resize', resize);
-    for (var i = 0; i < 26; i++) spawn(Math.random() * W, Math.random() * H, false);
-    var lastX = null, lastY = null;
-    hero.addEventListener('pointermove', function (e) {
-      var r = hero.getBoundingClientRect();
-      var x = e.clientX - r.left, y = e.clientY - r.top;
-      if (lastX !== null) { mouse.vx = x - lastX; mouse.vy = y - lastY; }
-      lastX = x; lastY = y; mouse.x = x; mouse.y = y;
-      var speed = Math.hypot(mouse.vx, mouse.vy);
-      if (speed > 6 && Math.random() < 0.6) spawn(x, y, true);
-    });
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }).observe(hero);
-    }
-    function draw() {
-      requestAnimationFrame(draw);
-      if (!visible) return;
-      ctx.clearRect(0, 0, W, H);
-      if (Math.random() < 0.05) spawn(Math.random() * W, -10, false);
-      for (var i = parts.length - 1; i >= 0; i--) {
-        var p = parts[i];
-        p.vy += 0.035;
-        p.vx *= 0.985; p.vy *= 0.985;
-        p.vx += Math.sin(p.a * 2) * 0.02;
-        p.x += p.vx; p.y += p.vy; p.a += p.va + p.vx * 0.01;
-        p.life -= p.decay;
-        if (p.life <= 0 || p.y > H + 20) { parts.splice(i, 1); continue; }
-        ctx.save();
-        ctx.translate(p.x, p.y);
-        ctx.rotate(p.a);
-        ctx.globalAlpha = Math.min(1, p.life * 1.4) * 0.8;
-        ctx.strokeStyle = p.c;
-        ctx.lineWidth = p.w;
-        ctx.lineCap = 'round';
-        ctx.beginPath(); // завиток стружки — спираль
-        for (var t = 0; t < 1; t += 0.08) {
-          var ang = t * Math.PI * 2.6, rr = p.r * (1 - t * 0.55);
-          var xx = Math.cos(ang) * rr, yy = Math.sin(ang) * rr * 0.6;
-          if (t === 0) ctx.moveTo(xx, yy); else ctx.lineTo(xx, yy);
-        }
-        ctx.stroke();
-        ctx.restore();
-      }
-      mouse.vx *= 0.9; mouse.vy *= 0.9;
-    }
-    draw();
-  })();
 
   /* ---------- Избранное ---------- */
   var favCount = $('[data-fav-count]');
@@ -328,15 +239,14 @@
   /* Интро героя */
   var intro = gsap.timeline({ defaults: { ease: 'expo.out' } });
   intro
-    .from('.hero__word--base .ch', { yPercent: 70, opacity: 0, duration: 1.4, stagger: 0.06 })
+    .from('.hero__wordmark', { clipPath: 'inset(100% 0 0 0)', yPercent: 18, duration: 1.5 })
     .from('.hero__title .line > span', { yPercent: 110, duration: 1.1, stagger: 0.1 }, 0.25)
     .from('[data-hero-fade]', { y: 24, opacity: 0, duration: 1, stagger: 0.1 }, 0.55)
-    .from('.hero__machine img', { xPercent: 18, opacity: 0, duration: 1.6 }, 0.35)
-    .from('.hero__veneer', { scaleX: 0, duration: 1.6, ease: 'power3.inOut' }, 0.9);
+    .from('.hero__machine img', { xPercent: 14, opacity: 0, duration: 1.6 }, 0.35);
 
   if (!ST) return;
 
-  /* Скролл-сцена героя: станок уезжает и «прокатывает» ленту шпона */
+  /* Скролл-сцена героя */
   gsap.to('.hero__machine', {
     yPercent: 14, xPercent: -4, ease: 'none',
     scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
@@ -345,44 +255,34 @@
     yPercent: -30, opacity: 0.25, ease: 'none',
     scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
   });
-  gsap.to('.hero__veneer', {
-    backgroundPositionX: '-=900', ease: 'none',
-    scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
-  });
-  gsap.to('.hero__veneer span', {
-    xPercent: -25, ease: 'none',
-    scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
-  });
 
-  /* Иммерсивная сцена: горизонтальный проход по линии, заготовка меняется на конвейере */
+  /* Сцена «От бревна до листа фанеры»: закреплённый горизонтальный проход по линии */
   (function flowScene() {
     var flow = $('[data-flow]');
     if (!flow) return;
     var track = $('[data-flow-track]', flow);
     var panels = $$('.flow__panel', flow);
-    var mats = $$('.flow__mat', flow);
     var dots = $$('[data-flow-dot]', flow);
     var counter = $('[data-flow-count]', flow);
-    var belt = $('.flow__belt span', flow);
+    var rail = $('.flow__rail', flow);
     var n = panels.length, current = -1;
     function step() { return panels[0].offsetWidth; }
     function setStage(i) {
       if (i === current) return;
       current = i;
       counter.textContent = (i + 1 < 10 ? '0' : '') + (i + 1);
-      gsap.fromTo(counter, { yPercent: 40, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.5, ease: 'expo.out' });
-      mats.forEach(function (m, k) { m.classList.toggle('is-on', k === i); m.classList.toggle('is-past', k < i); });
+      gsap.fromTo(counter, { yPercent: 30, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.5, ease: 'expo.out' });
       dots.forEach(function (d, k) { d.classList.toggle('is-on', k === i); d.classList.toggle('is-done', k < i); });
     }
     function paint(p) {
       var pos = p * (n - 1);
       panels.forEach(function (el, k) {
         var d = Math.min(1, Math.abs(pos - k));
-        el.style.setProperty('--s', (1 - d * 0.22).toFixed(3));
-        el.style.setProperty('--o', (1 - d * 0.62).toFixed(3));
-        el.style.setProperty('--iy', ((k - pos) * 14).toFixed(1) + 'px');
+        el.style.setProperty('--o', (1 - d * 0.7).toFixed(3));
+        el.style.setProperty('--s', (1 - d * 0.1).toFixed(3));
+        el.style.setProperty('--ix', ((k - pos) * -24).toFixed(1) + 'px');
       });
-      belt.style.setProperty('--belt', (-p * (n - 1) * 260).toFixed(1) + 'px');
+      rail.style.setProperty('--p', p.toFixed(4));
       setStage(Math.round(pos));
     }
     var tween = gsap.to(track, {
@@ -390,9 +290,8 @@
       ease: 'none',
       scrollTrigger: {
         trigger: flow, pin: true, start: 'top top',
-        end: function () { return '+=' + step() * (n - 1) * 1.15; },
-        scrub: 0.6, invalidateOnRefresh: true,
-        snap: { snapTo: 1 / (n - 1), duration: { min: 0.2, max: 0.6 }, delay: 0.08, ease: 'power2.inOut' },
+        end: function () { return '+=' + step() * (n - 1) * 1.1; },
+        scrub: 0.8, invalidateOnRefresh: true,
         onUpdate: function (self) { paint(self.progress); }
       }
     });
@@ -455,9 +354,9 @@
   gsap.to('.lead__cube--lg', { rotate: -40, y: -80, ease: 'none', scrollTrigger: { trigger: '.lead', start: 'top bottom', end: 'bottom top', scrub: true } });
   gsap.to('.lead__cube--sm', { rotate: 60, y: 60, ease: 'none', scrollTrigger: { trigger: '.lead', start: 'top bottom', end: 'bottom top', scrub: true } });
 
-  /* Подвал: буквы поднимаются */
-  gsap.from('.footer__word--base .ch', {
-    yPercent: 60, duration: 1.4, ease: 'expo.out', stagger: 0.05, clearProps: 'transform',
+  /* Подвал: слово выезжает снизу */
+  gsap.from('.footer__wordmark > .footer__word', {
+    yPercent: 45, opacity: 0, duration: 1.4, ease: 'expo.out', clearProps: 'transform,opacity',
     scrollTrigger: { trigger: '.footer__wordmark', start: 'top bottom' }
   });
 

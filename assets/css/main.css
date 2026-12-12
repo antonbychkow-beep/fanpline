@@ -86,8 +86,7 @@ h1, h2, h3, p { margin: 0; }
   white-space: nowrap;
   overflow: hidden;
   isolation: isolate;
-  transition: color .4s var(--ease), transform .3s var(--ease);
-  will-change: transform;
+  transition: color .4s var(--ease);
 }
 .btn--sm { height: 46px; padding: 0 22px; font-size: 14px; }
 .btn::before {
@@ -98,8 +97,6 @@ h1, h2, h3, p { margin: 0; }
   transition: transform .5s var(--ease);
 }
 .btn:hover::before { transform: translateY(0); }
-.btn svg { transition: transform .4s var(--ease); }
-.btn:hover svg { transform: rotate(45deg); }
 .btn--green { background: var(--green); color: #fff; --fill: var(--dark); }
 .btn--lime { background: var(--lime); color: var(--dark); --fill: #fff; }
 .btn--grey { background: var(--bg); color: var(--dark); --fill: var(--dark); }
@@ -111,9 +108,9 @@ h1, h2, h3, p { margin: 0; }
   height: 38px; padding: 0 16px;
   border: 1px solid rgba(255,255,255,.28); border-radius: 999px;
   font-size: 14px; color: #fff;
-  transition: background .3s, border-color .3s, color .3s, transform .3s var(--ease);
+  transition: background .3s, border-color .3s, color .3s;
 }
-.pill:hover { background: var(--lime); border-color: var(--lime); color: var(--dark); transform: translateY(-2px); }
+.pill:hover { background: var(--lime); border-color: var(--lime); color: var(--dark); }
 .pill:hover .c-lime { color: var(--dark); }
 
 /* ---------- Прогресс + курсор ---------- */
@@ -122,19 +119,36 @@ h1, h2, h3, p { margin: 0; }
 
 .cursor {
   position: fixed; left: 0; top: 0; z-index: 300;
-  width: 92px; height: 92px; margin: -46px 0 0 -46px;
-  pointer-events: none;
+  width: 76px; height: 76px; margin: -38px 0 0 -38px;
+  pointer-events: none; border-radius: 50%;
   display: grid; place-items: center;
-  color: var(--dark);
-  opacity: 0; transform: scale(.3);
-  transition: opacity .3s, transform .4s var(--ease-o);
+  background: rgba(15,36,23,.72);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  border: 1px solid rgba(255,255,255,.35);
+  opacity: 0; transform: scale(.6);
+  transition: opacity .3s, transform .45s var(--ease-o);
 }
 .cursor.is-on { opacity: 1; transform: scale(1); }
-.cursor__saw { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--lime); animation: spin 3.2s linear infinite; }
-.cursor::before { content: ""; position: absolute; inset: 14px; border-radius: 50%; background: var(--dark); }
-.cursor__label { position: relative; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #fff; }
-@keyframes spin { to { transform: rotate(360deg); } }
+.cursor__saw { display: none; }
+.cursor__label { font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: #fff; }
 @media (hover: none) { .cursor { display: none; } }
+
+/* Графика годовых колец: линии проявляются под курсором */
+.grain {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  background: var(--gc, rgba(20,145,74,.55));
+  -webkit-mask-image: radial-gradient(circle var(--gr, 260px) at var(--px, 50%) var(--py, 50%), #000 0%, rgba(0,0,0,.4) 55%, transparent 100%), url("../img/grain.png");
+  -webkit-mask-size: 100% 100%, cover;
+  -webkit-mask-position: 0 0, center;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-composite: source-in;
+          mask-image: radial-gradient(circle var(--gr, 260px) at var(--px, 50%) var(--py, 50%), #000 0%, rgba(0,0,0,.4) 55%, transparent 100%), url("../img/grain.png");
+          mask-size: 100% 100%, cover;
+          mask-position: 0 0, center;
+          mask-repeat: no-repeat;
+          mask-composite: intersect;
+  transition: opacity .6s;
+}
 
 /* ---------- Topbar ---------- */
 .topbar { background: var(--dark); color: #fff; font-size: 13px; }
@@ -203,7 +217,6 @@ a.topbar__muted:hover { color: #fff; }
   overflow-x: clip;
 }
 main { overflow-x: clip; }
-.hero__shavings { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .hero__inner { position: relative; height: 100%; }
 .hero__wordmark {
   position: absolute; left: var(--pad); right: var(--pad); top: 24px;
@@ -214,14 +227,18 @@ main { overflow-x: clip; }
 }
 .hero__word { position: absolute; left: -10px; top: 0; display: block; }
 .hero__word--base { color: #fff; }
-.hero__word--base .ch { display: inline-block; will-change: transform; }
-.hero__word--wood {
-  color: transparent;
-  background: url("../img/wood-oak.jpg") center / 900px auto;
+.hero__word--glow {
+  color: transparent; pointer-events: none;
+  background: linear-gradient(100deg, var(--green) 10%, var(--lime) 90%);
   -webkit-background-clip: text; background-clip: text;
-  -webkit-mask-image: radial-gradient(circle var(--rr) at var(--mx) var(--my), #000 45%, transparent 100%);
-          mask-image: radial-gradient(circle var(--rr) at var(--mx) var(--my), #000 45%, transparent 100%);
-  pointer-events: none;
+  -webkit-mask-image: radial-gradient(circle var(--rr) at var(--mx) var(--my), #000 30%, transparent 100%), url("../img/grain.png");
+  -webkit-mask-size: 100% 100%, 1500px auto;
+  -webkit-mask-repeat: no-repeat, repeat;
+  -webkit-mask-composite: source-in;
+          mask-image: radial-gradient(circle var(--rr) at var(--mx) var(--my), #000 30%, transparent 100%), url("../img/grain.png");
+          mask-size: 100% 100%, 1500px auto;
+          mask-repeat: no-repeat, repeat;
+          mask-composite: intersect;
 }
 .hero__row { position: absolute; left: var(--pad); right: var(--pad); top: 282px; display: flex; }
 .hero__title {
@@ -237,29 +254,9 @@ main { overflow-x: clip; }
   position: absolute; left: calc(50% - 720px + 600px); top: 352px;
   width: 790px; height: 440px;
   z-index: 3; pointer-events: none;
+  mix-blend-mode: multiply; /* на самой обёртке: внутри стек-контекста смешивание не работает */
 }
-.hero__machine img { width: 100%; height: 100%; object-fit: contain; object-position: center bottom; mix-blend-mode: multiply; }
-.hero__veneer {
-  position: absolute; z-index: 2;
-  top: 748px; right: calc(50% + 720px - 640px); left: 0;
-  height: 40px;
-  background: url("../img/wood-birch.jpg") 0 50% / 700px auto;
-  box-shadow: 0 10px 24px -14px rgba(15,36,23,.55), inset 0 1px 0 rgba(255,255,255,.5), inset 0 -2px 0 rgba(15,36,23,.12);
-  transform-origin: right center;
-  overflow: hidden;
-  display: flex; align-items: center;
-}
-.hero__veneer::after { /* лёгкий изгиб/тень ленты */
-  content: ""; position: absolute; inset: 0;
-  background: linear-gradient(180deg, rgba(255,255,255,.25), transparent 40%, rgba(80,50,20,.18));
-}
-.hero__veneer span {
-  white-space: nowrap; padding-left: 40px;
-  font-family: var(--ff-head); font-size: 15px; letter-spacing: .28em;
-  color: rgba(90,58,24,.5);
-  mix-blend-mode: multiply;
-}
-
+.hero__machine img { width: 100%; height: 100%; object-fit: contain; object-position: center bottom; }
 /* ---------- Каталог (бенто) ---------- */
 .cats { position: relative; z-index: 1; background: #fff; padding: 190px 0 96px; }
 .section-head--center { text-align: center; display: grid; justify-items: center; gap: 16px; margin-bottom: 48px; }
@@ -287,20 +284,13 @@ main { overflow-x: clip; }
 .tile--sm { grid-column: 3; }
 .tile:hover { box-shadow: 0 30px 60px -30px rgba(15,36,23,.45); }
 
-.tile__wood {
-  position: absolute; inset: 0;
-  background: url("../img/wood-birch.jpg") center / cover;
-  opacity: 0;
-  -webkit-mask-image: radial-gradient(circle 260px at var(--px) var(--py), #000 0%, rgba(0,0,0,.35) 55%, transparent 100%);
-          mask-image: radial-gradient(circle 260px at var(--px) var(--py), #000 0%, rgba(0,0,0,.35) 55%, transparent 100%);
-  transition: opacity .5s;
-}
-.tile:hover .tile__wood { opacity: .55; }
+.tile:hover .tile__grain { opacity: 1; }
 
 .tile__stage {
   position: absolute; left: 28px; right: 28px; top: 24px; bottom: 64px;
   display: grid; place-items: center;
   container-type: size;
+  mix-blend-mode: multiply; /* убирает белую подложку станка */
 }
 .tile__media {
   position: relative; display: block;
@@ -309,7 +299,7 @@ main { overflow-x: clip; }
   transition: transform .8s var(--ease-o);
   transform: translate3d(var(--mx2, 0), var(--my2, 0), 0);
 }
-.tile__media img { width: 100%; height: 100%; mix-blend-mode: multiply; transition: transform .9s var(--ease-o), filter .5s; }
+.tile__media img { width: 100%; height: 100%; transition: transform .9s var(--ease-o), filter .5s; }
 .tile:hover .tile__media img { transform: scale(1.06); filter: contrast(1.06) saturate(1.08); }
 
 /* хотспоты — «детали» станка */
@@ -376,9 +366,9 @@ main { overflow-x: clip; }
   position: absolute; right: 22px; bottom: 22px;
   width: 34px; height: 34px; border-radius: 50%;
   display: grid; place-items: center; background: #fff;
-  transition: background .35s, color .35s, transform .5s var(--ease-o);
+  transition: background .35s, color .35s;
 }
-.tile:hover .tile__go { background: var(--green); color: #fff; transform: rotate(45deg) scale(1.12); }
+.tile:hover .tile__go { background: var(--green); color: #fff; }
 
 .more {
   grid-column: 1 / -1;
@@ -387,15 +377,9 @@ main { overflow-x: clip; }
   background: var(--dark); color: #fff;
   position: relative; overflow: hidden;
 }
-.more::before {
-  content: ""; position: absolute; inset: 0; opacity: 0;
-  background: url("../img/wood-green.jpg") center / cover;
-  -webkit-mask-image: radial-gradient(circle 280px at var(--px, 50%) var(--py, 50%), #000, transparent);
-          mask-image: radial-gradient(circle 280px at var(--px, 50%) var(--py, 50%), #000, transparent);
-  transition: opacity .5s;
-}
-.more:hover::before { opacity: .35; }
-.more > * { position: relative; }
+.more .grain { --gc: rgba(120,208,32,.4); --gr: 300px; }
+.more:hover .grain { opacity: 1; }
+.more > *:not(.grain) { position: relative; }
 .more__title { flex: none; font-family: var(--ff-head); font-size: 26px; line-height: 30px; text-transform: uppercase; }
 .more__pills { display: flex; flex-wrap: wrap; gap: 8px; flex: 1; }
 
@@ -406,36 +390,31 @@ main { overflow-x: clip; }
   position: relative; display: flex; flex-direction: column;
   border: 1px solid var(--line); border-radius: var(--r);
   overflow: hidden; background: #fff;
-  transition: transform .6s var(--ease-o), box-shadow .5s, border-color .4s;
+  transition: box-shadow .5s, border-color .4s;
 }
-.product:hover { transform: translateY(-8px); box-shadow: 0 34px 60px -34px rgba(15,36,23,.5); border-color: transparent; }
+.product:hover { box-shadow: 0 24px 50px -30px rgba(15,36,23,.38); border-color: #c4cabd; }
 .product__image {
   position: relative; height: 220px; background: var(--bg);
   display: grid; place-items: center; padding: 22px; overflow: hidden;
   perspective: 800px;
+  transition: background .5s;
 }
+.product:hover .product__image { background: #e3e8dc; }
+.product__image .grain { --gc: rgba(20,145,74,.3); --gr: 220px; }
+.product:hover .product__image .grain { opacity: 1; }
 .product__image img {
   position: absolute; left: 22px; top: 22px; width: calc(100% - 44px); height: calc(100% - 44px); object-fit: contain; mix-blend-mode: multiply;
   transition: transform .9s var(--ease-o);
   transform: rotateY(var(--iy, 0deg)) rotateX(var(--ix, 0deg)) scale(var(--is, 1));
 }
 .product:hover .product__image img { --is: 1.08; }
-/* полоса шпона, выезжающая под станком */
-.product__veneer {
-  position: absolute; left: 0; right: 0; bottom: 0; height: 44%;
-  background: url("../img/wood-birch.jpg") center / 600px auto;
-  transform: scaleY(0); transform-origin: bottom;
-  transition: transform .7s var(--ease-o);
-}
-.product__veneer::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, var(--bg), rgba(236,237,232,0) 70%); }
-.product:hover .product__veneer { transform: scaleY(1); }
 .product__fav {
   position: absolute; right: 14px; top: 14px; z-index: 2;
   width: 38px; height: 38px; border-radius: 50%;
   display: grid; place-items: center; background: #fff;
-  transition: transform .4s var(--ease-o), background .3s, color .3s;
+  transition: background .3s, color .3s;
 }
-.product__fav:hover { transform: scale(1.1); color: var(--green); }
+.product__fav:hover { color: var(--green); }
 .product__fav.is-on { color: var(--green); --heart-fill: var(--green); }
 .product__fav.is-pop svg { animation: bump .5s var(--ease-o); }
 .product__body { display: flex; flex-direction: column; gap: 10px; padding: 20px 20px 22px; flex: 1; }
@@ -454,8 +433,8 @@ main { overflow-x: clip; }
   transform: scaleX(0); transform-origin: left; transition: transform .55s var(--ease);
 }
 .btn-more:hover::before { transform: scaleX(1); }
-.btn-more i { width: 36px; height: 36px; border-radius: 50%; background: #fff; color: var(--green); display: grid; place-items: center; transition: transform .5s var(--ease-o), background .3s, color .3s; }
-.btn-more:hover i { transform: translateX(-4px) rotate(-45deg); background: var(--lime); color: var(--dark); }
+.btn-more i { width: 36px; height: 36px; border-radius: 50%; background: #fff; color: var(--green); display: grid; place-items: center; transition: background .3s, color .3s; }
+.btn-more:hover i { background: var(--lime); color: var(--dark); }
 
 /* ---------- Инжиниринг ---------- */
 .eng { position: relative; overflow: hidden; background: var(--dark); color: #fff; padding: 104px 0; }
@@ -493,28 +472,14 @@ main { overflow-x: clip; }
   position: relative; overflow: hidden;
   display: flex; flex-direction: column; align-items: flex-start; gap: 18px;
   padding: 32px 36px 40px; border-radius: var(--r); background: var(--bg);
-  transition: transform .6s var(--ease-o);
 }
-.service__card::before { /* древесная подложка на ховер */
-  content: ""; position: absolute; inset: 0; opacity: 0;
-  background: url("../img/wood-birch.jpg") center / cover;
-  -webkit-mask-image: radial-gradient(circle 240px at var(--px, 80%) var(--py, 20%), rgba(0,0,0,.9), transparent);
-          mask-image: radial-gradient(circle 240px at var(--px, 80%) var(--py, 20%), rgba(0,0,0,.9), transparent);
-  transition: opacity .5s;
-}
-.service__card:hover::before { opacity: .5; }
-.service__card > * { position: relative; }
-.service__card:hover { transform: translateY(-6px); }
+.service__card > *:not(.grain) { position: relative; }
+.service__card .grain { --gc: rgba(20,145,74,.28); --gr: 260px; }
+.service__card:hover .grain { opacity: 1; }
 .service__card p { font-size: 16px; line-height: 25px; color: var(--muted); }
 .service__icon { width: 64px; height: 64px; border-radius: 50%; background: #fff; display: grid; place-items: center; margin-bottom: 14px; transition: background .4s; }
 .service__icon img { width: 26px; height: 26px; }
 .service__card:hover .service__icon { background: var(--lime); }
-.service__card--truck:hover .service__icon img { animation: drive .9s var(--ease) infinite; }
-.service__card--card:hover .service__icon img { animation: flip 1.2s var(--ease-o) 1; }
-.service__card--shield:hover .service__icon img { animation: pulse 1s var(--ease) infinite; }
-@keyframes drive { 0%,100% { transform: translateX(0); } 30% { transform: translateX(4px) translateY(-1px); } 60% { transform: translateX(-2px); } }
-@keyframes flip { 0% { transform: rotateY(0); } 100% { transform: rotateY(360deg); } }
-@keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.15); } }
 
 /* ---------- Преимущества ---------- */
 .adv { padding: 110px 0; }
@@ -526,21 +491,19 @@ main { overflow-x: clip; }
 }
 .adv__row:last-child { border-bottom: 1px solid rgba(15,36,23,.25); }
 .adv__row::before {
-  content: ""; position: absolute; inset: 0; z-index: -1;
-  background: url("../img/wood-birch.jpg") center / cover;
-  clip-path: inset(0 100% 0 0);
-  transition: clip-path .8s var(--ease);
+  content: ""; position: absolute; inset: 0; z-index: -1; background: var(--bg);
+  clip-path: inset(0 100% 0 0); transition: clip-path .7s var(--ease);
 }
+.adv__row .grain { z-index: -1; --gc: rgba(20,145,74,.22); --gr: 420px; }
 .adv__row:hover::before { clip-path: inset(0 0 0 0); }
+.adv__row:hover .grain { opacity: 1; }
 .adv__name {
   flex: none; width: 560px;
   display: flex; align-items: center; gap: 16px;
   font-size: 22px; font-weight: 600;
-  transition: transform .6s var(--ease-o);
 }
-.adv__row:hover .adv__name { transform: translateX(24px); }
-.adv__hex { width: 14px; height: 16px; background: var(--lime); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); transition: transform .6s var(--ease-o), background .3s; }
-.adv__row:hover .adv__hex { transform: rotate(180deg) scale(1.3); background: var(--green); }
+.adv__hex { width: 14px; height: 16px; background: var(--lime); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); transition: background .3s; }
+.adv__row:hover .adv__hex { background: var(--green); }
 .adv__row p { flex: 1; color: var(--muted); font-size: 16px; line-height: 25px; padding-right: 24px; transition: color .4s; }
 .adv__row:hover p { color: var(--dark); }
 
@@ -600,14 +563,10 @@ main { overflow-x: clip; }
 .form__done b { font-family: var(--ff-head); font-weight: 500; font-size: 36px; text-transform: uppercase; color: #fff; }
 .form.is-sent .form__done { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
 
-/* ---------- Подвал с древесиной ---------- */
+/* ---------- Подвал ---------- */
 .footer { position: relative; overflow: hidden; background: var(--dark); color: #fff; padding-top: 72px; --fx: 50%; --fy: 50%; --fr: 0px; }
-.footer__wood {
-  position: absolute; inset: 0; pointer-events: none;
-  background: url("../img/wood-walnut.jpg") center / cover;
-  -webkit-mask-image: radial-gradient(circle var(--fr) at var(--fx) var(--fy), rgba(0,0,0,.55), rgba(0,0,0,.18) 55%, transparent 100%);
-          mask-image: radial-gradient(circle var(--fr) at var(--fx) var(--fy), rgba(0,0,0,.55), rgba(0,0,0,.18) 55%, transparent 100%);
-}
+.footer .grain { z-index: 0; --gc: rgba(120,208,32,.32); --gr: 440px; --px: var(--fx); --py: var(--fy); }
+.footer:hover .grain { opacity: 1; }
 .footer__inner { position: relative; }
 .footer__cols { display: flex; gap: 32px; justify-content: space-between; padding-bottom: 56px; }
 .footer__company { width: 300px; flex: none; display: flex; flex-direction: column; gap: 14px; }
@@ -621,19 +580,12 @@ main { overflow-x: clip; }
 .footer__col--help { flex: none; }
 .footer__company { width: 290px; }
 .footer__head { font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--lime); margin-bottom: 6px; }
-.footer__col a { position: relative; align-self: flex-start; transition: color .3s, transform .4s var(--ease-o); }
-.footer__col a:hover { color: #fff; transform: translateX(6px); }
-.footer__col a::before {
-  content: ""; position: absolute; left: -12px; top: 50%; width: 6px; height: 7px; margin-top: -3px;
-  background: var(--lime); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
-  transform: scale(0); transition: transform .35s var(--ease-o);
-}
-.footer__col a:hover::before { transform: scale(1); }
+.footer__col a { position: relative; align-self: flex-start; transition: color .3s; }
+.footer__col a:hover { color: var(--lime); }
 .footer__col .footer__phone { font-size: 20px; font-weight: 600; color: #fff; }
 .footer__msg { display: flex; gap: 8px; margin-top: 8px; }
 .footer__msg .pill { height: 36px; padding: 0 14px; font-size: 13px; }
 .footer__msg .pill::before { display: none; }
-.footer__msg .pill:hover { transform: translateY(-2px); }
 .footer__bottom {
   display: flex; justify-content: space-between; padding: 22px 0;
   border-top: 1px solid rgba(255,255,255,.15);
@@ -649,14 +601,18 @@ main { overflow-x: clip; }
 }
 .footer__word { position: absolute; left: -10px; top: 0; }
 .footer__word--base { color: rgba(255,255,255,.07); }
-.footer__word--base .ch { display: inline-block; transition: transform .6s var(--ease-o), color .4s; }
-.footer__word--base .ch:hover { transform: translateY(-14px); }
-.footer__word--wood {
+.footer__word--glow {
   color: transparent; pointer-events: none;
-  background: url("../img/wood-oak.jpg") center / 900px auto;
+  background: linear-gradient(100deg, var(--green) 10%, var(--lime) 90%);
   -webkit-background-clip: text; background-clip: text;
-  -webkit-mask-image: radial-gradient(circle var(--rr) at var(--mx) var(--my), #000 40%, transparent 100%);
-          mask-image: radial-gradient(circle var(--rr) at var(--mx) var(--my), #000 40%, transparent 100%);
+  -webkit-mask-image: radial-gradient(circle var(--rr) at var(--mx) var(--my), #000 30%, transparent 100%), url("../img/grain.png");
+  -webkit-mask-size: 100% 100%, 1500px auto;
+  -webkit-mask-repeat: no-repeat, repeat;
+  -webkit-mask-composite: source-in;
+          mask-image: radial-gradient(circle var(--rr) at var(--mx) var(--my), #000 30%, transparent 100%), url("../img/grain.png");
+          mask-size: 100% 100%, 1500px auto;
+          mask-repeat: no-repeat, repeat;
+          mask-composite: intersect;
 }
 
 /* ---------- Reveal (без JS — всё видно) ---------- */
@@ -686,7 +642,6 @@ main { overflow-x: clip; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .js [data-reveal], .js [data-reveal-card] { opacity: 1; transform: none; }
 }
-.hero__word--wood .ch, .footer__word--wood .ch { display: inline-block; }
 
 /* ---------- Бургер и мобильное меню ---------- */
 .burger { display: none; position: relative; width: 46px; height: 46px; border-radius: 50%; background: var(--dark); place-items: center; }

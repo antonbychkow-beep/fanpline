@@ -1,19 +1,19 @@
-/* ---------- Иммерсивная сцена «От бревна до фанеры» ---------- */
+/* ---------- Сцена «От бревна до листа фанеры» ---------- */
 .flow { position: relative; background: var(--bg); overflow: hidden; }
-.flow__pin { position: relative; height: 100vh; min-height: 700px; max-height: 1000px; display: flex; flex-direction: column; padding: 56px 0 28px; }
-.flow::before { /* древесные волокна фоном */
-  content: ""; position: absolute; inset: 0; opacity: .14; pointer-events: none;
-  background: url("../img/wood-birch.jpg") center / cover;
-  -webkit-mask-image: linear-gradient(180deg, transparent, #000 30%, #000 70%, transparent);
-          mask-image: linear-gradient(180deg, transparent, #000 30%, #000 70%, transparent);
+.flow::before { /* еле заметный рисунок годовых колец на фоне */
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .09;
+  background: var(--green);
+  -webkit-mask: url("../img/grain.png") center / cover no-repeat;
+          mask: url("../img/grain.png") center / cover no-repeat;
 }
+.flow__pin { position: relative; height: 100vh; min-height: 700px; max-height: 980px; display: flex; flex-direction: column; padding: 56px 0 30px; }
 .flow__head { position: relative; display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; }
 .flow__head .eyebrow { display: block; margin-bottom: 14px; }
-.flow__counter { font-family: var(--ff-head); text-transform: uppercase; display: flex; align-items: baseline; gap: 10px; }
-.flow__counter b { font-weight: 500; font-size: 96px; line-height: .9; color: var(--green); display: inline-block; min-width: 1.2em; text-align: right; }
-.flow__counter span { font-size: 28px; color: var(--muted); }
+.flow__counter { font-family: var(--ff-head); text-transform: uppercase; display: flex; align-items: baseline; gap: 10px; white-space: nowrap; }
+.flow__counter b { font-weight: 500; font-size: 88px; line-height: .9; color: var(--green); display: inline-block; text-align: right; }
+.flow__counter span { font-size: 26px; color: var(--muted); }
 .flow__track {
-  --pw: min(52vw, 760px);
+  --pw: min(56vw, 820px);
   position: relative; flex: 1; min-height: 0;
   display: flex; align-items: stretch;
   padding: 0 calc(50vw - var(--pw) / 2);
@@ -21,62 +21,33 @@
 }
 .flow__panel {
   position: relative; flex: none; width: var(--pw);
-  display: grid; grid-template-rows: minmax(0, 1fr) auto; justify-items: center; align-items: center;
-  padding: 10px 30px 0;
-  transform: scale(var(--s, 1)); opacity: var(--o, 1);
-  transform-origin: 50% 60%;
-}
-.flow__num {
-  position: absolute; left: 50%; top: 44%; transform: translate(-50%, -50%);
-  font-family: var(--ff-head); font-weight: 500; font-size: min(34vh, 320px); line-height: 1;
-  color: transparent; -webkit-text-stroke: 2px rgba(20,145,74,.22);
-  pointer-events: none; user-select: none;
+  display: grid; grid-template-rows: minmax(0, 1fr) auto; justify-items: center;
+  padding: 8px 24px 0;
+  opacity: var(--o, 1);
+  mix-blend-mode: multiply; /* вместе с фоном убирает белую подложку станков */
 }
 .flow__img { position: relative; width: 100%; height: 100%; min-height: 0; }
 .flow__img img {
-  position: absolute; inset: 0; margin: auto; width: 92%; height: 100%;
-  object-fit: contain; mix-blend-mode: multiply;
-  transform: translateY(var(--iy, 0));
+  position: absolute; inset: 0; margin: auto; width: 94%; height: 100%;
+  object-fit: contain;
+  transform: translateX(var(--ix, 0)) scale(var(--s, 1));
 }
-.flow__cap { position: relative; text-align: center; padding-top: 14px; max-width: 440px; }
-.flow__cap b { display: block; font-family: var(--ff-head); font-weight: 500; font-size: 30px; line-height: 1.1; text-transform: uppercase; }
-.flow__cap p { margin-top: 6px; font-size: 16px; line-height: 23px; color: var(--muted); }
-.flow__line { position: relative; padding-top: 10px; }
-.flow__material { position: relative; height: 92px; width: 240px; margin: 0 auto -6px; z-index: 1; }
-.flow__mat {
-  position: absolute; inset: 0; width: 100%; height: 100%;
-  opacity: 0; transform: translateX(-70px) scale(.9);
-  transition: opacity .45s, transform .7s var(--ease-o);
-}
-.flow__mat.is-on { opacity: 1; transform: none; }
-.flow__mat.is-past { transform: translateX(70px) scale(.9); }
-.flow__belt {
-  position: relative; height: 22px; background: var(--dark);
-  box-shadow: inset 0 3px 0 rgba(255,255,255,.08);
-}
-.flow__belt span {
-  position: absolute; inset: 5px 0;
-  background: repeating-linear-gradient(90deg, rgba(120,208,32,.85) 0 18px, transparent 18px 46px);
-  background-position: var(--belt, 0) 0;
-  opacity: .55;
-}
-.flow__dots { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; padding-top: 16px; }
-.flow__dots button {
-  display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border-radius: 999px;
-  font-size: 13px; font-weight: 500; color: var(--muted);
-  transition: background .3s, color .3s;
-}
-.flow__dots button i { width: 8px; height: 9px; background: currentColor; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); transition: transform .4s var(--ease-o); }
-.flow__dots button:hover { color: var(--dark); }
-.flow__dots button.is-on { background: var(--dark); color: #fff; }
-.flow__dots button.is-on i { background: var(--lime); transform: scale(1.3) rotate(90deg); }
-.flow__dots button.is-done { color: var(--green); }
+.flow__cap { opacity: calc(var(--o, 1) * var(--o, 1)); text-align: center; padding-top: 12px; max-width: 460px; }
+.flow__n { display: block; font-size: 13px; font-weight: 600; letter-spacing: .12em; color: var(--green); margin-bottom: 6px; }
+.flow__cap b { display: block; font-family: var(--ff-head); font-weight: 500; font-size: 32px; line-height: 1.1; text-transform: uppercase; }
+.flow__cap p { margin-top: 8px; font-size: 16px; line-height: 23px; color: var(--muted); }
 
-/* без GSAP или при reduced motion — обычная горизонтальная прокрутка */
+.flow__line { position: relative; padding-top: 22px; }
+.flow__rail { position: relative; height: 2px; background: rgba(15,36,23,.16); border-radius: 2px; }
+.flow__rail i { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; background: var(--green); transform-origin: left; transform: scaleX(var(--p, 0)); }
+.flow__dots { display: flex; justify-content: space-between; padding-top: 12px; }
+.flow__dots button { display: flex; align-items: center; gap: 8px; height: 30px; font-size: 13px; font-weight: 500; color: var(--muted); transition: color .3s; }
+.flow__dots button i { width: 8px; height: 9px; background: currentColor; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); transition: background .3s; }
+.flow__dots button:hover { color: var(--dark); }
+.flow__dots button.is-done { color: var(--green); }
+.flow__dots button.is-on { color: var(--dark); font-weight: 600; }
+.flow__dots button.is-on i { background: var(--green); }
+
+/* без JS — обычная горизонтальная прокрутка */
 html:not(.js) .flow__track { overflow-x: auto; padding: 0 var(--pad); scroll-snap-type: x mandatory; }
 html:not(.js) .flow__panel { scroll-snap-align: center; }
-@media (max-width: 760px) {
-  .flow__counter b { font-size: 56px; }
-  .flow__dots span { display: none; }
-  .flow__track { --pw: 86vw; }
-}
