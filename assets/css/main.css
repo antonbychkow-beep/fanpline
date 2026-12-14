@@ -175,11 +175,11 @@ a.topbar__muted:hover { color: #fff; }
 .header__actions { display: flex; align-items: center; gap: 10px; }
 .search {
   display: flex; align-items: center; gap: 10px;
-  width: 230px; height: 46px; padding: 0 18px;
+  width: 184px; height: 46px; padding: 0 18px;
   border-radius: 999px; background: #fff; border: 1px solid transparent;
   transition: width .5s var(--ease), border-color .3s;
 }
-.search:focus-within { width: 290px; border-color: var(--green); }
+.search:focus-within { width: 244px; border-color: var(--green); }
 .search__input { border: 0; outline: 0; background: none; width: 100%; font-size: 14px; }
 .search__input::placeholder { color: var(--muted); }
 .search__input::-webkit-search-cancel-button { display: none; }
@@ -378,6 +378,7 @@ main { overflow-x: clip; }
 .product:hover .product__image { background: #e3e8dc; }
 .product__image .grain { --gc: rgba(20,145,74,.3); --gr: 220px; }
 .product:hover .product__image .grain { opacity: 1; }
+.product__link { position: absolute; inset: 0; z-index: 1; }
 .product__image img {
   position: absolute; left: 22px; top: 22px; width: calc(100% - 44px); height: calc(100% - 44px); object-fit: contain; mix-blend-mode: multiply;
   transition: transform .9s var(--ease-o);
@@ -449,7 +450,10 @@ main { overflow-x: clip; }
 .step:hover .step__text { transform: translateX(6px); }
 
 /* ---------- Сервис ---------- */
-.service { padding: 110px 0 0; }
+.service { padding: 64px 0 72px; }
+/* после каталога сверху меньше (у секции выше свой нижний отступ), снизу — воздух перед формой */
+.catalog + .service, .shop + .service { padding-top: 0; margin-top: -36px; }
+.service + .adv { padding-top: 40px; }
 .service__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .service__card {
   position: relative; overflow: hidden;
@@ -527,6 +531,9 @@ main { overflow-x: clip; }
 .field:focus-within::after { transform: scaleX(1); }
 .field.is-error::after { background: #ffd2d2; transform: scaleX(1); }
 .check { display: flex; align-items: center; gap: 12px; font-size: 14px; color: rgba(255,255,255,.85); cursor: pointer; user-select: none; }
+.check a { text-decoration: underline; text-underline-offset: 3px; transition: color .3s; }
+.check a:hover { color: var(--lime); }
+.check--dark a:hover { color: var(--green); }
 .check input { position: absolute; opacity: 0; pointer-events: none; }
 .check i {
   flex: none; width: 20px; height: 20px; border-radius: 6px; border: 1.5px solid rgba(255,255,255,.7);

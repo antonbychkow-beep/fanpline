@@ -26,6 +26,7 @@
   <symbol id="i-whatsapp" viewBox="0 0 16 16"><path d="M8 1.333a6.667 6.667 0 0 0-5.75 10.04l-.917 3.294 3.374-.886A6.667 6.667 0 1 0 8 1.333zm3.37 9.37c-.14.396-.83.758-1.144.79-.293.03-.66.043-1.066-.068a9.76 9.76 0 0 1-.966-.357c-1.7-.734-2.81-2.446-2.894-2.56-.085-.113-.692-.92-.692-1.756 0-.836.438-1.247.594-1.417a.623.623 0 0 1 .452-.212c.113 0 .226.001.325.006.104.005.244-.04.382.29.14.34.48 1.176.523 1.261.042.085.07.184.014.297-.057.113-.085.184-.17.283-.084.099-.178.221-.254.297-.085.084-.173.176-.074.346.099.17.44.726.945 1.176.65.58 1.197.76 1.367.844.17.085.27.071.368-.042.1-.113.425-.495.538-.665.113-.17.226-.142.382-.085.155.057.99.467 1.16.552.17.085.283.127.325.198.043.07.043.41-.098.806z" fill="currentColor"/></symbol>
   <symbol id="i-telegram" viewBox="0 0 16 16"><path d="M14.267 1.4L1.733 6.2a.4.4 0 0 0 0 .733L5.667 8.4l6-4.4L7.2 9.067V12.8a.4.4 0 0 0 .667.267l2-2 2.4 1.8a.4.4 0 0 0 .666-.267L14.8 1.867a.4.4 0 0 0-.533-.467z" fill="currentColor"/></symbol>
   <symbol id="i-hex" viewBox="0 0 45 52"><path d="M22.5 1.5L43.5 13.6V38.4L22.5 50.5L1.5 38.4V13.6Z" fill="var(--hex-fill, none)" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M2.5 3.5h2.6l2.2 11h10.5l2.3-7.5H6.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="19" r="1.6" fill="currentColor"/><circle cx="17" cy="19" r="1.6" fill="currentColor"/></symbol>
 </svg>
 
 <div class="progress" aria-hidden="true"><span></span></div>
@@ -67,6 +68,7 @@
       <a class="fav-btn" href="favorites.html" aria-label="Избранное">
         <svg class="ic ic--18"><use href="#i-heart"/></svg><span class="fav-btn__count" data-fav-count>0</span>
       </a>
+      <a class="fav-btn cart-btn" href="cart.html" aria-label="Корзина"><svg class="ic ic--18"><use href="#i-cart"/></svg><span class="fav-btn__count" data-cart-count>0</span></a>
       <a class="btn btn--green btn--sm" href="#lead"><span>Оставить заявку</span></a>
       <button class="burger" type="button" aria-label="Меню" aria-expanded="false" data-burger><i></i><i></i></button>
     </div>
@@ -124,7 +126,7 @@
 
     <!-- WooCommerce: product_cat, вывод через get_terms() -->
     <div class="bento">
-      <a class="tile tile--xl" href="category.html" data-tilt
+      <a class="tile tile--xl" href="category-luchenie.html" data-tilt
          data-hotspots='[{"x":36,"y":30,"t":"Лущильный узел"},{"x":60,"y":66,"t":"Привод"},{"x":83,"y":42,"t":"Пульт управления"}]'>
         <span class="grain tile__grain" aria-hidden="true"></span>
         <span class="tile__stage"><span class="tile__media" style="--ar:1400/748"><img src="assets/img/lathe.webp" width="1400" height="748" alt="Станок для лущения шпона" loading="lazy"></span></span>
@@ -133,7 +135,7 @@
         <span class="tile__meta"><b>Лущение шпона</b><small>15&nbsp;позиций</small></span>
         <span class="tile__go"><svg class="ic ic--16"><use href="#i-arrow"/></svg></span>
       </a>
-      <a class="tile tile--sm" href="category.html" data-tilt
+      <a class="tile tile--sm" href="category-shlifovanie.html" data-tilt
          data-hotspots='[{"x":24,"y":50,"t":"Шлифовальный узел"},{"x":88,"y":20,"t":"Двигатели"}]'>
         <span class="grain tile__grain" aria-hidden="true"></span>
         <span class="tile__stage"><span class="tile__media" style="--ar:920/992"><img src="assets/img/sander.webp" width="920" height="992" alt="Шлифовальный станок" loading="lazy"></span></span>
@@ -142,7 +144,7 @@
         <span class="tile__meta"><b>Шлифование</b><small>10&nbsp;позиций</small></span>
         <span class="tile__go"><svg class="ic ic--16"><use href="#i-arrow"/></svg></span>
       </a>
-      <a class="tile tile--sm" href="category.html" data-tilt
+      <a class="tile tile--sm" href="category-pressovanie-faneri.html" data-tilt
          data-hotspots='[{"x":66,"y":40,"t":"Плиты пресса"},{"x":17,"y":70,"t":"Гидростанция"}]'>
         <span class="grain tile__grain" aria-hidden="true"></span>
         <span class="tile__stage"><span class="tile__media" style="--ar:1351/985"><img src="assets/img/press.webp" width="1351" height="985" alt="Пресс для фанеры" loading="lazy"></span></span>
@@ -152,7 +154,7 @@
         <span class="tile__go"><svg class="ic ic--16"><use href="#i-arrow"/></svg></span>
       </a>
 
-      <a class="tile" href="category.html" data-tilt
+      <a class="tile" href="category-linii-raspilovki.html" data-tilt
          data-hotspots='[{"x":80,"y":22,"t":"Пильный узел"},{"x":30,"y":64,"t":"Подающий конвейер"}]'>
         <span class="grain tile__grain" aria-hidden="true"></span>
         <span class="tile__stage"><span class="tile__media" style="--ar:1400/854"><img src="assets/img/sawline.webp" width="1400" height="854" alt="Линия распиловки бревен" loading="lazy"></span></span>
@@ -161,7 +163,7 @@
         <span class="tile__meta"><b>Раскряжевка и&nbsp;распиловка</b><small>8&nbsp;позиций</small></span>
         <span class="tile__go"><svg class="ic ic--16"><use href="#i-arrow"/></svg></span>
       </a>
-      <a class="tile" href="category.html" data-tilt
+      <a class="tile" href="category-sushilki.html" data-tilt
          data-hotspots='[{"x":50,"y":48,"t":"Секции сушки"},{"x":42,"y":9,"t":"Гидроцилиндры"}]'>
         <span class="grain tile__grain" aria-hidden="true"></span>
         <span class="tile__stage"><span class="tile__media" style="--ar:805/1013"><img src="assets/img/dryer.webp" width="805" height="1013" alt="Сушилка шпона" loading="lazy"></span></span>
@@ -170,7 +172,7 @@
         <span class="tile__meta"><b>Сушилки шпона</b><small>8&nbsp;позиций</small></span>
         <span class="tile__go"><svg class="ic ic--16"><use href="#i-arrow"/></svg></span>
       </a>
-      <a class="tile" href="category.html" data-tilt
+      <a class="tile" href="category-kleenanesenie.html" data-tilt
          data-hotspots='[{"x":30,"y":22,"t":"Клеевые вальцы"},{"x":74,"y":62,"t":"Роликовый стол"}]'>
         <span class="grain tile__grain" aria-hidden="true"></span>
         <span class="tile__stage"><span class="tile__media" style="--ar:1400/786"><img src="assets/img/glue.webp" width="1400" height="786" alt="Клеенаносящий станок" loading="lazy"></span></span>
@@ -180,7 +182,7 @@
         <span class="tile__go"><svg class="ic ic--16"><use href="#i-arrow"/></svg></span>
       </a>
 
-      <a class="tile" href="category.html" data-tilt
+      <a class="tile" href="category-drobilki.html" data-tilt
          data-hotspots='[{"x":34,"y":42,"t":"Дробильная камера"},{"x":84,"y":36,"t":"Шкаф управления"}]'>
         <span class="grain tile__grain" aria-hidden="true"></span>
         <span class="tile__stage"><span class="tile__media" style="--ar:1400/743"><img src="assets/img/chipper.webp" width="1400" height="743" alt="Дробилка отходов" loading="lazy"></span></span>
@@ -189,7 +191,7 @@
         <span class="tile__meta"><b>Дробление отходов</b><small>5&nbsp;позиций</small></span>
         <span class="tile__go"><svg class="ic ic--16"><use href="#i-arrow"/></svg></span>
       </a>
-      <a class="tile" href="category.html" data-tilt
+      <a class="tile" href="category-okorka.html" data-tilt
          data-hotspots='[{"x":46,"y":40,"t":"Окорочные валы"},{"x":84,"y":22,"t":"Привод"}]'>
         <span class="grain tile__grain" aria-hidden="true"></span>
         <span class="tile__stage"><span class="tile__media" style="--ar:1400/700"><img src="assets/img/debarker.webp" width="1400" height="700" alt="Окорочный станок" loading="lazy"></span></span>
@@ -198,7 +200,7 @@
         <span class="tile__meta"><b>Окорочные станки</b><small>4&nbsp;позиции</small></span>
         <span class="tile__go"><svg class="ic ic--16"><use href="#i-arrow"/></svg></span>
       </a>
-      <a class="tile" href="category.html" data-tilt
+      <a class="tile" href="category-linii-dsp.html" data-tilt
          data-hotspots='[{"x":20,"y":26,"t":"Бункер"},{"x":76,"y":34,"t":"Пресс"}]'>
         <span class="grain tile__grain" aria-hidden="true"></span>
         <span class="tile__stage"><span class="tile__media" style="--ar:1400/702"><img src="assets/img/dsp.webp" width="1400" height="702" alt="Линия ДСП" loading="lazy"></span></span>
@@ -212,15 +214,15 @@
         <span class="grain" aria-hidden="true"></span>
         <p class="more__title">Ещё 9&nbsp;<br>категорий</p>
         <div class="more__pills">
-          <a class="pill" href="category.html">Форматно обрезные станки</a>
-          <a class="pill" href="category.html">Ламинирование плит</a>
-          <a class="pill" href="category.html">Станки с&nbsp;ЧПУ</a>
-          <a class="pill" href="category.html">Стопоукладчики</a>
-          <a class="pill" href="category.html">Ремонт шпона</a>
-          <a class="pill" href="category.html">Гнутоклееные пресса</a>
-          <a class="pill" href="category.html">Латофлекс</a>
-          <a class="pill" href="category.html">Станки «шип-паз»</a>
-          <a class="pill" href="category.html">Гидравлические подъемники</a>
+          <a class="pill" href="category-obrezka-faneri.html">Форматно обрезные станки</a>
+          <a class="pill" href="category-laminirovanie.html">Ламинирование плит</a>
+          <a class="pill" href="category-stanki-s-chpu.html">Станки с&nbsp;ЧПУ</a>
+          <a class="pill" href="category-stopoukladchik.html">Стопоукладчики</a>
+          <a class="pill" href="category-remont-shpona.html">Ремонт шпона</a>
+          <a class="pill" href="category-gnutokleenie-pressa.html">Гнутоклееные пресса</a>
+          <a class="pill" href="category-latofleks.html">Латофлекс</a>
+          <a class="pill" href="category-stanki-ship-paz.html">Станки «шип-паз»</a>
+          <a class="pill" href="category-gidro-podemniki.html">Гидравлические подъемники</a>
         </div>
         <a class="btn btn--lime btn--sm" href="catalog.html"><span>Весь каталог</span><svg class="ic ic--16"><use href="#i-arrow"/></svg></a>
       </div>
@@ -286,6 +288,7 @@
       <li class="product" data-id="shpon2600">
         <div class="product__image">
           <span class="grain" aria-hidden="true"></span>
+          <a class="product__link" href="product.html?id=shpon2600" aria-label="Линия для изготовления шпона на 2600 мм" tabindex="-1"></a>
           <img src="assets/img/hero-line.webp" width="1400" height="619" alt="Линия для изготовления шпона" loading="lazy">
           <button class="product__fav" type="button" aria-label="В избранное" data-fav><svg class="ic ic--16"><use href="#i-heart"/></svg></button>
         </div>
@@ -299,6 +302,7 @@
       <li class="product" data-id="by215">
         <div class="product__image">
           <span class="grain" aria-hidden="true"></span>
+          <a class="product__link" href="product.html?id=by215" aria-label="Горячий пресс для фанеры BY215x5 размер 2440х1220" tabindex="-1"></a>
           <img src="assets/img/press.webp" width="1351" height="985" alt="Горячий пресс для фанеры" loading="lazy">
           <button class="product__fav" type="button" aria-label="В избранное" data-fav><svg class="ic ic--16"><use href="#i-heart"/></svg></button>
         </div>
@@ -312,6 +316,7 @@
       <li class="product" data-id="mm5613">
         <div class="product__image">
           <span class="grain" aria-hidden="true"></span>
+          <a class="product__link" href="product.html?id=mm5613" aria-label="Двухсторонний шлифовальный станок MM5613" tabindex="-1"></a>
           <img src="assets/img/sander.webp" width="920" height="992" alt="Двухсторонний шлифовальный станок" loading="lazy">
           <button class="product__fav" type="button" aria-label="В избранное" data-fav><svg class="ic ic--16"><use href="#i-heart"/></svg></button>
         </div>
@@ -325,6 +330,7 @@
       <li class="product" data-id="art1515">
         <div class="product__image">
           <span class="grain" aria-hidden="true"></span>
+          <a class="product__link" href="product.html?id=art1515" aria-label="Станок 5-осевой с ЧПУ ART 1515 A-5" tabindex="-1"></a>
           <img src="assets/img/cnc.webp" width="1400" height="940" alt="Станок 5-осевой с ЧПУ" loading="lazy">
           <button class="product__fav" type="button" aria-label="В избранное" data-fav><svg class="ic ic--16"><use href="#i-heart"/></svg></button>
         </div>
@@ -450,7 +456,7 @@
         <label class="field"><input type="text" name="name" placeholder=" " required><span>Имя</span></label>
         <label class="field"><input type="tel" name="phone" placeholder=" " inputmode="tel" autocomplete="tel" maxlength="18" required><span>Телефон</span></label>
         <label class="field"><input type="text" name="need" placeholder=" "><span>Какое оборудование нужно</span></label>
-        <label class="check"><input type="checkbox" name="agree" required><i></i>Согласен на&nbsp;обработку персональных данных</label>
+        <label class="check"><input type="checkbox" name="agree" required><i></i><span>Согласен с&nbsp;<a href="privacy.html" target="_blank" rel="noopener">политикой конфиденциальности</a> и&nbsp;на&nbsp;обработку персональных данных</span></label>
         <button class="btn btn--white btn--sm" type="submit"><span>Получить предложение</span><svg class="ic ic--16"><use href="#i-arrow"/></svg></button>
         <div class="form__done" aria-live="polite"><b>Заявка отправлена</b>Перезвоним в&nbsp;течение рабочего дня.</div>
       </form>
@@ -473,27 +479,27 @@
       </div>
       <div class="footer__col footer__col--goods">
         <span class="footer__head">Товары</span>
-        <a href="category.html">Линии раскряжевки и&nbsp;распиловки бревен</a>
-        <a href="category.html">Окорочные станки</a>
-        <a href="category.html">Стопоукладчики</a>
-        <a href="category.html">Сушилки шпона</a>
-        <a href="category.html">Шлифование</a>
-        <a href="category.html">Лущение шпона</a>
-        <a href="category.html">Латофлекс</a>
-        <a href="category.html">Прессование фанеры</a>
-        <a href="category.html">Гнутоклееные пресса</a>
+        <a href="category-linii-raspilovki.html">Линии раскряжевки и&nbsp;распиловки бревен</a>
+        <a href="category-okorka.html">Окорочные станки</a>
+        <a href="category-stopoukladchik.html">Стопоукладчики</a>
+        <a href="category-sushilki.html">Сушилки шпона</a>
+        <a href="category-shlifovanie.html">Шлифование</a>
+        <a href="category-luchenie.html">Лущение шпона</a>
+        <a href="category-latofleks.html">Латофлекс</a>
+        <a href="category-pressovanie-faneri.html">Прессование фанеры</a>
+        <a href="category-gnutokleenie-pressa.html">Гнутоклееные пресса</a>
       </div>
       <div class="footer__col footer__col--goods2">
         <span class="footer__head">&nbsp;</span>
-        <a href="category.html">Ремонт шпона</a>
-        <a href="category.html">Дробление отходов</a>
-        <a href="category.html">Клеенанесение</a>
-        <a href="category.html">Форматно обрезные станки</a>
-        <a href="category.html">Линии ДСП</a>
-        <a href="category.html">Ламинирование плит</a>
-        <a href="category.html">Станки с&nbsp;ЧПУ</a>
-        <a href="category.html">Станки «шип-паз»</a>
-        <a href="category.html">Гидравлические подъемники</a>
+        <a href="category-remont-shpona.html">Ремонт шпона</a>
+        <a href="category-drobilki.html">Дробление отходов</a>
+        <a href="category-kleenanesenie.html">Клеенанесение</a>
+        <a href="category-obrezka-faneri.html">Форматно обрезные станки</a>
+        <a href="category-linii-dsp.html">Линии ДСП</a>
+        <a href="category-laminirovanie.html">Ламинирование плит</a>
+        <a href="category-stanki-s-chpu.html">Станки с&nbsp;ЧПУ</a>
+        <a href="category-stanki-ship-paz.html">Станки «шип-паз»</a>
+        <a href="category-gidro-podemniki.html">Гидравлические подъемники</a>
       </div>
       <div class="footer__col footer__col--client">
         <span class="footer__head">Клиенту</span>

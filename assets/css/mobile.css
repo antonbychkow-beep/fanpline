@@ -95,7 +95,9 @@
 .step__hex { width: 40px; height: 46px; }
 
 /* Сервис */
-.service { padding-top: 56px; }
+.service { padding: 40px 0 44px; }
+.catalog + .service, .shop + .service { padding-top: 0; margin-top: -16px; }
+.service + .adv { padding-top: 24px; }
 .service__grid { grid-template-columns: 1fr; gap: 14px; }
 .service__card { padding: 24px 22px 26px; gap: 12px; }
 .service__icon { width: 52px; height: 52px; margin-bottom: 2px; }
@@ -111,7 +113,7 @@
 .adv__row p { padding-right: 0; font-size: 15px; line-height: 22px; }
 
 /* Заявка */
-.lead { padding-bottom: 12px; }
+.lead { padding-bottom: 44px; }
 .lead .container { padding: 0 12px; }
 .lead__box { flex-direction: column; gap: 24px; padding: 36px 22px 32px; border-radius: 20px; }
 .lead__rings--lg { width: 260px; height: 260px; left: auto; right: -90px; top: -70px; }
@@ -127,10 +129,14 @@
 
 /* Подвал */
 .footer { padding-top: 44px; }
-.footer__cols { flex-direction: column; gap: 28px; padding-bottom: 28px; }
-.footer__company, .footer__col--goods, .footer__col--goods2, .footer__col--client, .footer__col--help { width: auto; }
-.footer__col--goods2 { margin-top: -18px; }
-.footer__col--goods2 .footer__head { display: none; }
+.footer__cols { display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; row-gap: 28px; padding-bottom: 28px; }
+.footer__company { grid-column: 1 / -1; }
+.footer__company, .footer__col--goods, .footer__col--goods2, .footer__col--client, .footer__col--help { width: auto; min-width: 0; }
+.footer__col { font-size: 14px; line-height: 19px; gap: 9px; overflow-wrap: anywhere; }
+.footer__col--help { grid-column: 2; }
+.footer__col--client { grid-column: 1; }
+.footer__col--help .footer__phone { font-size: 17px; }
+.footer__msg { flex-wrap: wrap; }
 .footer__bottom { padding: 18px 0; font-size: 12px; gap: 12px; }
 .footer__wordmark { height: .9em; font-size: 19.4vw; line-height: 1; letter-spacing: -.04em; }
 .footer__links { flex-direction: column; gap: 6px; align-items: flex-end; }

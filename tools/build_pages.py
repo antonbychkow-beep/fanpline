@@ -11,7 +11,7 @@
 и проставляет на главной ссылки на внутренние страницы.
 В WordPress каждый фрагмент соответствует шаблону темы — см. README.
 """
-import json, os, re, sys
+import html as _html, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
@@ -65,23 +65,21 @@ IMG = {
     'tenoner': (1400, 745), 'trimsaw': (1400, 696),
 }
 
-# Товары: id, название, цена, картинка, категория, модель
-PRODUCTS = [
-    ('angular', 'Двухдисковая угловая пилорама', 571500, 'angular', 'linii-raspilovki', 'MJ-2D'),
-    ('sf40', 'Линия для кряжевания леса SF 40', 2349500, 'sawline', 'linii-raspilovki', 'SF 40'),
-    ('raskr-line', 'Линия раскряжевки и распиловки бревен', 2240280, 'sawline', 'linii-raspilovki', 'SF 30'),
-    ('pila', 'Пила распиловочная для бревна', 1651000, 'logsaw', 'linii-raspilovki', 'MJ-1000'),
-    ('kryazh', 'Станок для кряжевания леса', 650000, 'logsaw', 'linii-raspilovki', 'MJ-800'),
-    ('mjf142', 'Станок для производства бруса MJF142', 317500, 'multirip', 'linii-raspilovki', 'MJF142'),
-    ('mjf142g', 'Станок для распиловки бруса MJF142G-0624', 381000, 'multirip', 'linii-raspilovki', 'MJF142G-0624'),
-    ('mj141', 'Станок для распиловки доски MJ141-0450', 381000, 'multirip', 'linii-raspilovki', 'MJ141-0450'),
-    ('shpon2600', 'Линия для изготовления шпона на 2600 мм', 13000000, 'hero-line', 'luchenie', '2600'),
-    ('by215', 'Горячий пресс для фанеры BY215x5, 2440×1220', 4850000, 'press', 'pressovanie-faneri', 'BY215x5'),
-    ('mm5613', 'Двухсторонний шлифовальный станок MM5613', 7366000, 'sander', 'shlifovanie', 'MM5613'),
-    ('art1515', 'Станок 5-осевой с ЧПУ ART 1515 A-5', 10366629, 'cnc', 'stanki-s-chpu', 'ART 1515 A-5'),
-    ('lathe2600', 'Станок для лущения шпона 2600 мм', 1560000, 'lathe', 'luchenie', 'BXQ1826'),
-]
-PROD = {p[0]: p for p in PRODUCTS}
+# Товары: tools/products.json (python3 tools/import_products.py — выгрузка с fanpline.ru)
+DATA = json.load(open(os.path.join(ROOT, 'tools/products.json'), encoding='utf-8'))
+# для этих товаров в макете нарисованы свои изображения станков — они идут первым фото
+FIGMA = {'angular': 'angular', 'sf40': 'sawline', 'raskr-line': 'sawline', 'pila': 'logsaw', 'kryazh': 'logsaw',
+         'mjf142': 'multirip', 'mjf142g': 'multirip', 'mj141': 'multirip', 'shpon2600': 'hero-line',
+         'by215': 'press', 'mm5613': 'sander', 'art1515': 'cnc'}
+for _p in DATA:
+    _f = FIGMA.get(_p['id'])
+    if _f:
+        _p['imgs'] = [[_f, IMG[_f][0], IMG[_f][1]]] + _p['imgs']
+    _p['img'], _p['w'], _p['h'] = _p['imgs'][0]
+PROD = {p['id']: p for p in DATA}
+BY_CAT = {c[0]: [p for p in DATA if p['cat'] == c[0]] for c in CATS}
+_first = ['angular', 'sf40', 'raskr-line', 'pila', 'kryazh', 'mjf142', 'mjf142g', 'mj141']  # порядок из макета
+BY_CAT['linii-raspilovki'] = [PROD[i] for i in _first] + [p for p in BY_CAT['linii-raspilovki'] if p['id'] not in _first]
 
 # ---------------------------------------------------------------- типографика
 SHORT = r'(?:в|и|с|к|о|у|а|я|на|по|для|об|от|до|из|за|не|но|при|под|без|над|или|со|во|ко)'
@@ -119,12 +117,30 @@ LINKS = [
 def relink(s):
     for a, b in LINKS:
         s = s.replace(a, b)
-    s = re.sub(r'https://fanpline\.ru/product-category/[a-z0-9-]+/', 'category.html', s)
+    s = re.sub(r'https://fanpline\.ru/product-category/([a-z0-9-]+)/', r'category-\1.html', s)
     return s
 
 def between(s, a, b, keep_end=False):
     i = s.index(a); j = s.index(b, i)
     return s[i:j + (len(b) if keep_end else 0)]
+
+CONSENT = '<span>Согласен с&nbsp;<a href="privacy.html" target="_blank" rel="noopener">политикой конфиденциальности</a> и&nbsp;на&nbsp;обработку персональных данных</span>'
+CART_ICON = '  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M2.5 3.5h2.6l2.2 11h10.5l2.3-7.5H6.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="19" r="1.6" fill="currentColor"/><circle cx="17" cy="19" r="1.6" fill="currentColor"/></symbol>\n'
+
+def patch_index(s):
+    s = relink(s)
+    if 'id="i-cart"' not in s:
+        s = s.replace('</svg>\n\n<div class="progress"', CART_ICON + '</svg>\n\n<div class="progress"', 1)
+    if 'data-cart-count' not in s:
+        old = '<span class="fav-btn__count" data-fav-count>0</span>\n      </a>'
+        assert old in s
+        s = s.replace(old, old + '\n      <a class="fav-btn cart-btn" href="cart.html" aria-label="Корзина"><svg class="ic ic--18"><use href="#i-cart"/></svg><span class="fav-btn__count" data-cart-count>0</span></a>', 1)
+    # имя в форме заявки необязательное; согласие со ссылкой на политику
+    s = s.replace('<input type="text" name="name" placeholder=" "><span>Имя</span>', '<input type="text" name="name" placeholder=" "><span>Имя</span>')
+    s = s.replace('<i></i>Согласен на&nbsp;обработку персональных данных', '<i></i>' + CONSENT)
+    return s
+
+INDEX = patch_index(INDEX)
 
 HEADER = relink(between(INDEX, '<!-- Иконки (спрайт)', '<!-- ============ /header.php ============ -->', True))
 ENG = relink(between(INDEX, '<!-- 4. Проектирование и инжиниринг -->', '<!-- 5. Доставка, оплата, гарантия -->'))
@@ -146,7 +162,6 @@ EXTRA_ICONS = '''  <symbol id="i-check" viewBox="0 0 18 18"><circle cx="9" cy="9
   <symbol id="i-mail" viewBox="0 0 18 18"><rect x="2" y="3.5" width="14" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2.5 5l6.5 5 6.5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
   <symbol id="i-pin" viewBox="0 0 18 18"><path d="M9 16.5s5.25-4.5 5.25-9A5.25 5.25 0 0 0 3.75 7.5c0 4.5 5.25 9 5.25 9z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="7.5" r="1.9" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
   <symbol id="i-clock" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 5v4.2l2.6 1.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
-  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M2.5 3.5h2.6l2.2 11h10.5l2.3-7.5H6.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="19" r="1.6" fill="currentColor"/><circle cx="17" cy="19" r="1.6" fill="currentColor"/></symbol>
   <symbol id="i-doc" viewBox="0 0 16 16"><path d="M4 1.8h5.2L12.5 5v9.2H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 1.8V5h3.5M6 8.5h4.5M6 11h4.5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
 '''
 HEADER = HEADER.replace('</svg>\n\n<div class="progress"', EXTRA_ICONS + '</svg>\n\n<div class="progress"', 1)
@@ -176,7 +191,7 @@ SCRIPTS = '''
 <script src="assets/vendor/lenis.min.js" defer></script>
 <script src="assets/js/main.js" defer></script>
 <script src="assets/js/products.js" defer></script>
-<script src="assets/js/shop.js" defer></script>
+{extra}<script src="assets/js/shop.js" defer></script>
 </body>
 </html>
 '''
@@ -210,17 +225,20 @@ def phero(slug, title, tags, items, extra='', short=False):
 </section>
 ''' % (' phero--short' if short else '', crumbs(items), title, extra, tg, hero_svg(slug))
 
-def img(name, alt, lazy=True, cls=''):
-    w, h = IMG[name]
+def img(name, alt, lazy=True, cls='', size=None):
+    w, h = size or IMG[name]
+    alt = _html.escape(alt, quote=True)
     return '<img%s src="assets/img/%s.webp" width="%d" height="%d" alt="%s"%s>' % (
         ' class="%s"' % cls if cls else '', name, w, h, alt, ' loading="lazy"' if lazy else '')
 
 def product_card(pid, extra_cls=''):
     """Карточка товара — та же, что на главной (product__*). shop.js рисует такую же из products.js."""
     p = PROD[pid]
+    t = _html.escape(p['title'], quote=True)
     return '''<li class="product%s" data-id="%s" data-price="%d" data-title="%s">
         <div class="product__image">
           <span class="grain" aria-hidden="true"></span>
+          <a class="product__link" href="product.html?id=%s" aria-label="%s" tabindex="-1"></a>
           %s
           <button class="product__fav" type="button" aria-label="В избранное" data-fav>%s</button>
         </div>
@@ -230,7 +248,7 @@ def product_card(pid, extra_cls=''):
           <span class="product__price">%s</span>
           <a class="btn-more" href="product.html?id=%s"><span>Подробнее</span>%s</a>
         </div>
-      </li>''' % (extra_cls, pid, p[2], p[1], img(p[3], p[1]), ic('heart'), CAT_NAME[p[4]], pid, p[1], price(p[2]), pid, RIGHT)
+      </li>''' % (extra_cls, pid, p['price'], t, pid, t, img(p['img'], p['title'], size=(p['w'], p['h'])), ic('heart'), CAT_NAME[p['cat']], pid, t, price(p['price']), pid, RIGHT)
 
 def promo(title, text, btn, href='contacts.html#feedback', cls=''):
     return '''<li class="promo %s" data-spot>
@@ -242,12 +260,13 @@ def promo(title, text, btn, href='contacts.html#feedback', cls=''):
         <a class="btn btn--lime btn--sm" href="%s"><span>%s</span>%s</a>
       </li>''' % (cls, title, text, href, btn, ic('right'))
 
-def page(slug, title, desc, body, lead=True, service=False, header_lead='#lead'):
+def page(slug, title, desc, body, lead=True, service=False, header_lead='#lead', extra=''):
     head = HEAD.format(title=title + ' — Фанплайн', desc=desc, slug=slug)
     hdr = HEADER
     if header_lead != '#lead':
         hdr = hdr.replace('href="#lead"', 'href="%s"' % header_lead)
-    html = head + hdr + '\n\n<main>\n\n' + body + (SERVICE if service else '') + (LEAD if lead else '') + '</main>\n\n' + FOOTER + SCRIPTS
+    html = head + hdr + '\n\n<main>\n\n' + body + (SERVICE if service else '') + (LEAD if lead else '') + '</main>\n\n' + FOOTER + SCRIPTS.replace('{extra}', extra)
+    html = html.replace('<i></i>Согласен на обработку персональных данных', '<i></i>' + CONSENT)
     html = nb(html)
     write(slug + '.html', html)
     print('  ', slug + '.html')
@@ -258,11 +277,11 @@ def catalog():
     cards = []
     for slug, name, im, grp, label in CATS:
         cards.append('''<li class="ccard" data-group="%s" data-name="%s">
-        <a class="ccard__link" href="category.html" data-spot>
+        <a class="ccard__link" href="category-%s.html" data-spot>
           <span class="ccard__media"><span class="grain" aria-hidden="true"></span>%s<span class="ccard__label">%s</span></span>
           <span class="ccard__body"><b>%s</b><span class="ccard__more">Смотреть оборудование<i>%s</i></span></span>
         </a>
-      </li>''' % (grp, name.lower(), img(im, name), label, name, ic('right', 'ic--16')))
+      </li>''' % (grp, name.lower(), slug, img(im, name), label, name, ic('right', 'ic--16')))
     cards.append(promo('Не нашли нужное оборудование?', 'Поставляем станки и линии под ваш проект от проверенных заводов Китая. Опишите задачу — подберём и пришлём КП.', 'Подобрать оборудование', '#lead', 'promo--wide'))
     body = phero('catalog', 'Список <br>оборудования', ['18 категорий', 'Поставка из Китая', 'Доставка по всей России'], [('', 'Список оборудования')]) + '''
 <section class="section catalog" data-catalog>
@@ -280,13 +299,22 @@ def catalog():
 ''' % (chips, ic('search'), '\n      '.join(cards))
     page('catalog', 'Список оборудования', 'Каталог: 18 категорий деревообрабатывающего оборудования из Китая — от раскряжёвки бревен до ЧПУ.', body, service=True)
 
-def category():
-    ids = ['angular', 'sf40', 'raskr-line', 'pila', 'kryazh', 'mjf142', 'mjf142g', 'mj141']
-    side = ''.join('<li><a href="category.html"%s>%s</a></li>' % (' class="is-on" aria-current="page"' if s == 'linii-raspilovki' else '', n)
-                   for s, n in sorted(CAT_NAME.items(), key=lambda x: x[1].replace('«', '')))
-    lo, hi = min(PROD[i][2] for i in ids), max(PROD[i][2] for i in ids)
-    body = phero('category', 'Линии раскряжевки <br>и распиловки бревен', ['8 позиций', 'от ' + price(lo), 'Доставка по всей России'],
-                 [('catalog.html', 'Список оборудования'), ('', 'Линии раскряжевки и распиловки бревен')]) + '''
+def plural(n, a, b, c):
+    m, h = n % 10, n % 100
+    w = a if m == 1 and h != 11 else b if 2 <= m <= 4 and not 12 <= h <= 14 else c
+    return '%d %s' % (n, w)
+
+def category_page(slug):
+    """Одна страница на каждую из 18 категорий; в WordPress — taxonomy-product_cat.php."""
+    name = CAT_NAME[slug]
+    items = BY_CAT[slug]
+    prices = [p['price'] for p in items]
+    lo, hi = min(prices) // 1000 * 1000, -(-max(prices) // 1000) * 1000
+    side = ''.join('<li><a href="category-%s.html"%s>%s</a></li>' % (k, ' class="is-on" aria-current="page"' if k == slug else '', n)
+                   for k, n in sorted(CAT_NAME.items(), key=lambda x: x[1].replace('«', '')))
+    art = 'category' if slug == 'linii-raspilovki' else 'catalog'
+    body = phero(art, _html.escape(name), [plural(len(items), 'позиция', 'позиции', 'позиций'), 'от ' + price(min(prices)), 'Доставка по всей России'],
+                 [('catalog.html', 'Список оборудования'), ('', name)]) + '''
 <section class="section shop" data-shop data-min="%d" data-max="%d">
   <div class="container shop__inner">
     <aside class="side" data-side>
@@ -305,8 +333,8 @@ def category():
               <label>до <input type="text" inputmode="numeric" data-range-to value="%s"></label>
             </div>
             <div class="range__track"><i data-range-fill></i>
-              <input type="range" min="%d" max="%d" step="500" value="%d" data-range-lo aria-label="Цена от">
-              <input type="range" min="%d" max="%d" step="500" value="%d" data-range-hi aria-label="Цена до">
+              <input type="range" min="%d" max="%d" step="1000" value="%d" data-range-lo aria-label="Цена от">
+              <input type="range" min="%d" max="%d" step="1000" value="%d" data-range-hi aria-label="Цена до">
             </div>
             <div class="range__btns">
               <button class="btn btn--green btn--sm" type="button" data-range-apply><span>Применить</span></button>
@@ -324,7 +352,7 @@ def category():
     </aside>
     <div class="shop__main">
       <div class="shop__bar">
-        <span class="c-muted" data-shop-count>Показаны все (8)</span>
+        <span class="c-muted" data-shop-count>Показаны все (%d)</span>
         <label class="select"><select data-sort aria-label="Сортировка">
           <option value="">Исходная сортировка</option>
           <option value="price-asc">Сначала дешевле</option>
@@ -340,18 +368,31 @@ def category():
     </div>
   </div>
 </section>
-''' % (lo, hi, ic('down'), ic('search'), side, price(lo)[:-2], price(hi)[:-2], lo, hi, lo, lo, hi, hi, ic('down'),
-       '\n        '.join(product_card(i) for i in ids),
-       promo('Не нашли нужную линию?', 'Подберём оборудование под вашу задачу и отправим коммерческое предложение.', 'Подобрать оборудование', '#lead', 'promo--tall'))
-    page('category', 'Линии раскряжевки и распиловки бревен', 'Линии раскряжевки и распиловки бревен из Китая: цены, характеристики, доставка по России.', body, service=True)
+''' % (lo, hi, ic('down'), ic('search'), side, '{:,}'.format(lo).replace(',', ' '), '{:,}'.format(hi).replace(',', ' '), lo, hi, lo, lo, hi, hi, len(items), ic('down'),
+       '\n        '.join(product_card(p['id']) for p in items),
+       promo('Не нашли нужную модель?', 'Подберём оборудование под вашу задачу и отправим коммерческое предложение.', 'Подобрать оборудование', '#lead', 'promo--tall'))
+    page('category-' + slug, name, '%s: %s, цены и характеристики. Поставка из Китая, доставка по России.' % (name, plural(len(items), 'позиция', 'позиции', 'позиций')), body, service=True)
+
+def gallery_html(p):
+    imgs = p['imgs']
+    slides = ''.join('<span class="gallery__slide">%s</span>' % img(n, p['title'], i > 0, size=(w, h)) for i, (n, w, h) in enumerate(imgs))
+    thumbs = ''.join('<button class="gallery__thumb%s" type="button" data-thumb="%d" aria-label="Фото %d">%s</button>' % (' is-on' if i == 0 else '', i, i + 1, img(n, '', True, size=(w, h))) for i, (n, w, h) in enumerate(imgs))
+    return slides, thumbs
+
+def specs_html(p):
+    rows = [('Категория', CAT_NAME[p['cat']])] + [tuple(r) for r in p['specs']]
+    return ''.join('<tr><th>%s</th><td>%s</td></tr>' % r for r in rows)
+
+def prose(p):
+    out = p['desc']
+    if p['notes']:
+        out += '<ul>' + ''.join('<li>%s</li>' % n for n in p['notes']) + '</ul>'
+    return out
 
 def product():
     p = PROD['sf40']
-    thumbs = ''.join('<button class="gallery__thumb%s" type="button" data-thumb="%d" aria-label="Фото %d">%s</button>' % (' is-on' if k == 0 else '', k, k + 1, img('sawline', '', True, 'v%d' % k)) for k in range(4))
-    specs = [('Модель', 'SF 40', 'model'), ('Категория', 'Линии раскряжевки и распиловки бревен', 'cat'),
-             ('Диаметр бревна', 'до 400 мм', ''), ('Длина бревна', 'до 6 м', ''), ('Мощность пилы', '15 кВт', ''), ('Производительность', 'до 40 м³ в смену', '')]
-    rows = ''.join('<tr><th>%s</th><td%s>%s</td></tr>' % (a, ' data-p="%s"' % k if k else '', b) for a, b, k in specs)
-    others = ['raskr-line', 'pila', 'kryazh', 'angular']
+    slides, thumbs = gallery_html(p)
+    others = [x['id'] for x in BY_CAT[p['cat']] if x['id'] != p['id']][:4]
     body = '''<section class="pbar">
   <div class="container">%s</div>
 </section>
@@ -361,12 +402,15 @@ def product():
     <div class="gallery" data-gallery>
       <div class="gallery__main" data-spot>
         <span class="grain" aria-hidden="true"></span>
-        <span class="gallery__frame" data-gallery-main>%s</span>
+        <div class="gallery__track" data-track tabindex="0" aria-label="Фотографии товара">%s</div>
+        <button class="gallery__arrow gallery__arrow--prev" type="button" data-prev aria-label="Предыдущее фото">%s</button>
+        <button class="gallery__arrow gallery__arrow--next" type="button" data-next aria-label="Следующее фото">%s</button>
+        <span class="gallery__count" data-gal-count>1 / %d</span>
       </div>
-      <div class="gallery__thumbs">%s</div>
+      <div class="gallery__thumbs" data-thumbs>%s</div>
     </div>
     <div class="pinfo">
-      <a class="eyebrow c-green pinfo__cat" href="category.html" data-p="cat">%s</a>
+      <a class="eyebrow c-green pinfo__cat" href="category-%s.html" data-p="cat">%s</a>
       <h1 class="pinfo__title" data-p="title">%s</h1>
       <div class="pinfo__price"><b data-p="price">%s</b><span>Ориентировочная цена</span></div>
       <div class="pinfo__actions">
@@ -380,7 +424,7 @@ def product():
         <li>%s<b>Оплата</b><span>для юридических лиц, ИП и физических лиц</span></li>
       </ul>
       <div class="pinfo__ask">
-        <div><small>Вопросы по этой линии?</small><a href="tel:+78002500851">+7 800 250 08 51</a></div>
+        <div><small>Вопросы по этому оборудованию?</small><a href="tel:+78002500851">+7 800 250 08 51</a></div>
         <div class="pinfo__msg">
           <a class="pill pill--light" href="https://wa.me/79842733818" target="_blank" rel="noopener">%s WhatsApp</a>
           <a class="pill pill--light" href="https://t.me/DmitryiZA" target="_blank" rel="noopener">%s Telegram</a>
@@ -401,10 +445,7 @@ def product():
     <div class="ptabs__grid">
       <div id="desc" class="ptabs__col">
         <h2 class="h3">Описание</h2>
-        <div class="note-box">
-          <b>Здесь — текст описания из карточки товара на текущем сайте</b>
-          <p>Назначение линии, состав оборудования, производительность, комплектация. Текст переносится из WooCommerce без изменений смысла.</p>
-        </div>
+        <div class="prose" data-desc>%s</div>
         <div id="pay" class="ptabs__pay">
           <h2 class="h3">Доставка и оплата</h2>
           <p>Доставляем по всей России, стоимость — по тарифу транспортной компании. Работаем с юрлицами, ИП и физлицами, возможна поэтапная оплата и лизинг. <a class="link-u c-green" href="delivery.html">Подробнее о доставке и оплате</a></p>
@@ -412,7 +453,7 @@ def product():
       </div>
       <div id="specs" class="ptabs__col">
         <h2 class="h3">Характеристики</h2>
-        <table class="specs">%s</table>
+        <table class="specs" data-specs>%s</table>
       </div>
     </div>
   </div>
@@ -423,18 +464,20 @@ def product():
   <div class="container">
     <div class="section-head section-head--row">
       <h2 class="h2">Другое оборудование категории</h2>
-      <a class="btn btn--grey btn--sm" href="category.html"><span>Вся категория</span>%s</a>
+      <a class="btn btn--grey btn--sm" href="category-%s.html" data-p="catlink"><span>Вся категория</span>%s</a>
     </div>
     <ul class="products">
       %s
     </ul>
   </div>
 </section>
-''' % (crumbs([('catalog.html', 'Список оборудования'), ('category.html', 'Линии раскряжевки и распиловки бревен'), ('', '<span data-p="title">Линия для кряжевания леса SF 40</span>')]),
-       img('sawline', p[1], False), thumbs, CAT_NAME[p[4]], p[1], price(p[2]), RIGHT, ic('heart'),
-       ic('truck', 'ic--18'), ic('shield', 'ic--18'), ic('card', 'ic--18'), ic('whatsapp'), ic('telegram'), rows, ENG, ARROW,
+''' % (crumbs([('catalog.html', 'Список оборудования'), ('category-%s.html' % p['cat'], CAT_NAME[p['cat']]), ('', '<span data-p="title">%s</span>' % p['title'])]),
+       slides, ic('left', 'ic--18'), ic('right', 'ic--18'), len(p['imgs']), thumbs,
+       p['cat'], CAT_NAME[p['cat']], p['title'], price(p['price']), RIGHT, ic('heart'),
+       ic('truck', 'ic--18'), ic('shield', 'ic--18'), ic('card', 'ic--18'), ic('whatsapp'), ic('telegram'),
+       prose(p), specs_html(p), ENG, p['cat'], ARROW,
        '\n      '.join(product_card(i) for i in others))
-    page('product', 'Линия для кряжевания леса SF 40', 'Линия для кряжевания леса SF 40 — цена, характеристики, доставка по России. Поставка из Китая.', body)
+    page('product', p['title'], '%s — цена, характеристики, доставка по России. Поставка из Китая.' % p['title'], body, extra='<script src="assets/js/product-details.js" defer></script>\n')
 
 def engineering():
     eng = ENG.replace('<h2 class="h2 c-white">Проектирование <br>и&nbsp;инжиниринг</h2>', '<h2 class="h2 c-white">Полный цикл <br>работ</h2>')
@@ -613,24 +656,10 @@ def contacts():
         <div><a class="btn btn--lime btn--sm" href="https://wa.me/79842733818" target="_blank" rel="noopener"><span>WhatsApp</span></a><a class="btn btn--white btn--sm" href="https://t.me/DmitryiZA" target="_blank" rel="noopener"><span>Telegram</span></a></div>
       </div>
     </div>
-    <a class="map" href="https://yandex.ru/maps/?text=%%D0%%90%%D0%%BB%%D1%%8C%%D0%%BC%%D0%%B5%%D1%%82%%D1%%8C%%D0%%B5%%D0%%B2%%D1%%81%%D0%%BA%%2C%%20%%D1%%83%%D0%%BB.%%20%%D0%%90%%D0%%BA%%D0%%B7%%D0%%B0%%D0%%BC%%D0%%B0%%20%%D0%%92%%D0%%B0%%D0%%BB%%D0%%B8%%D1%%85%%D0%%B0%%D0%%BD%%D0%%BE%%D0%%B2%%D0%%B0%%2C%%202" target="_blank" rel="noopener" aria-label="Открыть адрес на Яндекс Картах" data-map>
-      <svg class="map__svg" viewBox="0 0 460 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <rect width="460" height="400" fill="#E6E8E1"/>
-        <rect x="28" y="14" width="84" height="48" fill="#CFE5C4"/><rect x="352" y="292" width="70" height="78" fill="#CFE5C4"/>
-        <rect x="200" y="120" width="56" height="44" fill="#D8DBD2"/><rect x="40" y="300" width="78" height="62" fill="#D8DBD2"/>
-        <g class="map__roads" fill="none" stroke="#fff" stroke-linecap="round">
-          <path d="M-10 92C120 84 300 96 470 110" stroke-width="10"/>
-          <path d="M-10 196C150 184 300 200 470 190" stroke-width="7"/>
-          <path d="M-10 290C120 286 340 300 470 280" stroke-width="7"/>
-          <path d="M150 -10C146 120 160 260 150 410" stroke-width="10"/>
-          <path d="M330 -10C334 140 318 280 330 410" stroke-width="7"/>
-          <path d="M60 -10C80 140 40 300 70 410" stroke-width="4"/>
-        </g>
-      </svg>
-      <span class="map__pin"><i></i><i></i>%s</span>
-      <span class="map__card"><b>ООО «ФАНПЛАЙН+»</b><small>ул. Акзама Валиханова, д. 2</small></span>
-      <span class="map__open">Открыть в Яндекс Картах %s</span>
-    </a>
+    <div class="map">
+      <iframe class="map__frame" src="https://yandex.ru/map-widget/v1/?ll=52.2512%%2C54.8999&z=16&pt=52.2512%%2C54.8999%%2Cpm2gnm" title="Карта: ул. Акзама Валиханова, д. 2, Альметьевск" loading="lazy" allowfullscreen></iframe>
+      <a class="map__open" href="https://yandex.ru/maps/?pt=52.2512,54.8999&z=17&l=map" target="_blank" rel="noopener">Открыть в Яндекс Картах %s</a>
+    </div>
   </div>
 </section>
 
@@ -643,7 +672,7 @@ def contacts():
         <p>Мы свяжемся с вами в течение одного рабочего дня. Если вопрос по конкретному станку — укажите его название или ссылку.</p>
       </div>
       <form class="bform" data-form novalidate>
-        <label class="field field--box"><input type="text" name="name" placeholder=" " required><span>ФИО</span></label>
+        <label class="field field--box"><input type="text" name="name" placeholder=" "><span>ФИО</span></label>
         <label class="field field--box"><input type="tel" name="phone" placeholder=" " inputmode="tel" autocomplete="tel" maxlength="18" required><span>Телефон</span></label>
         <label class="field field--box bform__wide"><input type="email" name="email" placeholder=" "><span>Электронный адрес</span></label>
         <label class="field field--box bform__wide"><textarea name="msg" placeholder=" " rows="4" required></textarea><span>Сообщение</span></label>
@@ -656,11 +685,11 @@ def contacts():
     </div>
   </div>
 </section>
-''' % (cc, ic('pin', 'ic--18'), ARROW)
+''' % (cc, ARROW)
     page('contacts', 'Контакты', 'Контакты Фанплайн: телефон, e-mail, адрес в Альметьевске, мессенджеры и форма обратной связи.', body, lead=False, header_lead='#feedback')
 
 def cart():
-    body = phero('cart', 'Товары <br>в корзине', ['<span data-cart-tag>3 позиции</span>', 'Цена фиксируется в КП'], [('', 'Корзина')]) + '''
+    body = phero('cart', 'Товары в корзине', ['<span data-cart-tag>3 позиции</span>', 'Цена фиксируется в КП'], [('', 'Корзина')]) + '''
 <section class="section">
   <div class="container cart" data-cart>
     <div class="cart__main">
@@ -680,7 +709,7 @@ def cart():
         <div class="quote__total"><dt>Ориентировочно</dt><dd data-cart-total>0 ₽</dd></div>
       </dl>
       <form class="qform" data-form data-cart-form novalidate>
-        <label class="field field--box"><input type="text" name="name" placeholder=" " required><span>Имя</span></label>
+        <label class="field field--box"><input type="text" name="name" placeholder=" "><span>Имя</span></label>
         <label class="field field--box"><input type="tel" name="phone" placeholder=" " inputmode="tel" autocomplete="tel" maxlength="18" required><span>Телефон</span></label>
         <label class="field field--box"><input type="email" name="email" placeholder=" "><span>E-mail</span></label>
         <label class="field field--box"><input type="text" name="company" placeholder=" "><span>Компания / ИНН</span></label>
@@ -758,7 +787,7 @@ def search():
     page('search', 'Результаты поиска', 'Поиск по каталогу оборудования Фанплайн.', body, lead=False, header_lead='contacts.html#feedback')
 
 def notfound():
-    pop = [('Лущение шпона', 'category.html'), ('Прессование фанеры', 'category.html'), ('Линии ДСП', 'category.html'), ('Станки с ЧПУ', 'category.html')]
+    pop = [('Лущение шпона', 'category-luchenie.html'), ('Прессование фанеры', 'category-pressovanie-faneri.html'), ('Линии ДСП', 'category-linii-dsp.html'), ('Станки с ЧПУ', 'category-stanki-s-chpu.html')]
     body = '''<section class="nf" data-nf>
   <div class="container nf__inner">
     <div class="nf__text">
@@ -817,36 +846,46 @@ def privacy():
 # ---------------------------------------------------------------- данные для JS и ссылки главной
 def products_js():
     data = {
-        'products': [{'id': p[0], 'title': p[1], 'price': p[2], 'img': p[3], 'w': IMG[p[3]][0], 'h': IMG[p[3]][1], 'cat': p[4], 'model': p[5]} for p in PRODUCTS],
+        'products': [{'id': p['id'], 'title': p['title'], 'price': p['price'], 'img': p['img'], 'w': p['w'], 'h': p['h'], 'cat': p['cat']} for p in DATA],
         'cats': {c[0]: c[1] for c in CATS},
         'seedFav': ['angular', 'sf40', 'raskr-line', 'pila', 'kryazh', 'mjf142', 'mjf142g', 'mj141'],
-        'seedCart': {'sf40': 1, 'by215': 1, 'lathe2600': 2},
+        'seedCart': {'sf40': 1, 'by215': 1, 'p1956': 2},
     }
     write('assets/js/products.js', '/* Сгенерировано tools/build_pages.py — данные товаров для shop.js.\n   В WordPress заменяется на данные WooCommerce (REST API или wp_localize_script). */\nwindow.FP_DATA = '
-          + json.dumps(data, ensure_ascii=False, indent=1) + ';\n')
+          + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n')
+    det = {p['id']: {'d': p['desc'], 's': p['specs'], 'n': p['notes'], 'i': p['imgs']} for p in DATA}
+    write('assets/js/product-details.js', '/* Сгенерировано tools/build_pages.py — описания, характеристики и фото для страницы товара. */\nwindow.FP_DETAIL = '
+          + json.dumps(det, ensure_ascii=False, separators=(',', ':')) + ';\n')
 
 def relink_index():
-    s = relink(INDEX)
+    s = INDEX
     ids = {'Линия для&nbsp;изготовления шпона на&nbsp;2600 мм': 'shpon2600', 'Горячий пресс для&nbsp;фанеры BY215x5, 2440×1220': 'by215',
            'Двухсторонний шлифовальный станок MM5613': 'mm5613', 'Станок 5-осевой с&nbsp;ЧПУ ART 1515&nbsp;A-5': 'art1515'}
     for title, pid in ids.items():
-        if 'data-id="%s"' % pid in s:
-            continue
-        s = s.replace('<a class="product__title" href="#">' + title, '<a class="product__title" href="product.html?id=%s">%s' % (pid, title))
-        k = s.index('product.html?id=' + pid)
-        j = s.index('<a class="btn-more" href="#">', k)
-        s = s[:j] + '<a class="btn-more" href="product.html?id=%s">' % pid + s[j + len('<a class="btn-more" href="#">'):]
-        li = s.rfind('<li class="product"', 0, k)
-        s = s[:li] + '<li class="product" data-id="%s"' % pid + s[li + len('<li class="product"'):]
+        if 'data-id="%s"' % pid not in s:
+            s = s.replace('<a class="product__title" href="#">' + title, '<a class="product__title" href="product.html?id=%s">%s' % (pid, title))
+            k = s.index('product.html?id=' + pid)
+            j = s.index('<a class="btn-more" href="#">', k)
+            s = s[:j] + '<a class="btn-more" href="product.html?id=%s">' % pid + s[j + len('<a class="btn-more" href="#">'):]
+            li = s.rfind('<li class="product"', 0, k)
+            s = s[:li] + '<li class="product" data-id="%s"' % pid + s[li + len('<li class="product"'):]
+        # фото карточки тоже ведёт на товар
+        li = s.index('<li class="product" data-id="%s">' % pid)
+        g = '<span class="grain" aria-hidden="true"></span>'
+        at = s.index(g, li) + len(g)
+        if 'product__link' not in s[at:at + 80]:
+            t = _html.escape(PROD[pid]['title'], quote=True)
+            s = s[:at] + '\n          <a class="product__link" href="product.html?id=%s" aria-label="%s" tabindex="-1"></a>' % (pid, t) + s[at:]
     if 'assets/js/shop.js' not in s:
         s = s.replace('<script src="assets/js/main.js" defer></script>',
                       '<script src="assets/js/main.js" defer></script>\n<script src="assets/js/products.js" defer></script>\n<script src="assets/js/shop.js" defer></script>')
-    s = s.replace('href="https://fanpline.ru/shop/"', 'href="catalog.html"')
     write('index.html', s)
 
 if __name__ == '__main__':
     print('Сборка страниц:')
-    for f in (catalog, category, product, engineering, delivery, about, contacts, cart, favorites, search, notfound, privacy):
+    for sl in CAT_NAME:
+        category_page(sl)
+    for f in (catalog, product, engineering, delivery, about, contacts, cart, favorites, search, notfound, privacy):
         f()
     products_js()
     relink_index()

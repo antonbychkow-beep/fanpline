@@ -26,6 +26,7 @@
   <symbol id="i-whatsapp" viewBox="0 0 16 16"><path d="M8 1.333a6.667 6.667 0 0 0-5.75 10.04l-.917 3.294 3.374-.886A6.667 6.667 0 1 0 8 1.333zm3.37 9.37c-.14.396-.83.758-1.144.79-.293.03-.66.043-1.066-.068a9.76 9.76 0 0 1-.966-.357c-1.7-.734-2.81-2.446-2.894-2.56-.085-.113-.692-.92-.692-1.756 0-.836.438-1.247.594-1.417a.623.623 0 0 1 .452-.212c.113 0 .226.001.325.006.104.005.244-.04.382.29.14.34.48 1.176.523 1.261.042.085.07.184.014.297-.057.113-.085.184-.17.283-.084.099-.178.221-.254.297-.085.084-.173.176-.074.346.099.17.44.726.945 1.176.65.58 1.197.76 1.367.844.17.085.27.071.368-.042.1-.113.425-.495.538-.665.113-.17.226-.142.382-.085.155.057.99.467 1.16.552.17.085.283.127.325.198.043.07.043.41-.098.806z" fill="currentColor"/></symbol>
   <symbol id="i-telegram" viewBox="0 0 16 16"><path d="M14.267 1.4L1.733 6.2a.4.4 0 0 0 0 .733L5.667 8.4l6-4.4L7.2 9.067V12.8a.4.4 0 0 0 .667.267l2-2 2.4 1.8a.4.4 0 0 0 .666-.267L14.8 1.867a.4.4 0 0 0-.533-.467z" fill="currentColor"/></symbol>
   <symbol id="i-hex" viewBox="0 0 45 52"><path d="M22.5 1.5L43.5 13.6V38.4L22.5 50.5L1.5 38.4V13.6Z" fill="var(--hex-fill, none)" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M2.5 3.5h2.6l2.2 11h10.5l2.3-7.5H6.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="19" r="1.6" fill="currentColor"/><circle cx="17" cy="19" r="1.6" fill="currentColor"/></symbol>
   <symbol id="i-check" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="currentColor"/><path d="M5.5 9.2l2.3 2.3 4.7-4.9" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-truck" viewBox="0 0 26 26"><path d="M1.1 6A1.6 1.6 0 0 1 2.7 4.3h10.8a1.6 1.6 0 0 1 1.7 1.7v11.3H1.1zM16.3 8.7h3.9c.5 0 1 .2 1.3.6l3.1 4.3c.2.3.3.6.3 1v2.8h-8.6z" fill="currentColor"/><circle cx="6.5" cy="19" r="2.8" fill="currentColor"/><circle cx="19" cy="19" r="2.8" fill="currentColor"/></symbol>
   <symbol id="i-shield" viewBox="0 0 26 26"><path d="M13 2.2L4.3 5.4V13c0 5.4 3.7 9.2 8.7 10.8 5-1.6 8.7-5.4 8.7-10.8V5.4z" fill="currentColor"/><path d="M9.2 13l2.7 2.7 4.9-5.4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -38,7 +39,6 @@
   <symbol id="i-mail" viewBox="0 0 18 18"><rect x="2" y="3.5" width="14" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2.5 5l6.5 5 6.5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
   <symbol id="i-pin" viewBox="0 0 18 18"><path d="M9 16.5s5.25-4.5 5.25-9A5.25 5.25 0 0 0 3.75 7.5c0 4.5 5.25 9 5.25 9z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="7.5" r="1.9" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
   <symbol id="i-clock" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 5v4.2l2.6 1.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
-  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M2.5 3.5h2.6l2.2 11h10.5l2.3-7.5H6.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="19" r="1.6" fill="currentColor"/><circle cx="17" cy="19" r="1.6" fill="currentColor"/></symbol>
   <symbol id="i-doc" viewBox="0 0 16 16"><path d="M4 1.8h5.2L12.5 5v9.2H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 1.8V5h3.5M6 8.5h4.5M6 11h4.5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
 </svg>
 
@@ -81,6 +81,7 @@
       <a class="fav-btn" href="favorites.html" aria-label="Избранное">
         <svg class="ic ic--18"><use href="#i-heart"/></svg><span class="fav-btn__count" data-fav-count>0</span>
       </a>
+      <a class="fav-btn cart-btn" href="cart.html" aria-label="Корзина"><svg class="ic ic--18"><use href="#i-cart"/></svg><span class="fav-btn__count" data-cart-count>0</span></a>
       <a class="btn btn--green btn--sm" href="#lead"><span>Оставить заявку</span></a>
       <button class="burger" type="button" aria-label="Меню" aria-expanded="false" data-burger><i></i><i></i></button>
     </div>
@@ -168,7 +169,7 @@
         <label class="field"><input type="text" name="name" placeholder=" " required><span>Имя</span></label>
         <label class="field"><input type="tel" name="phone" placeholder=" " inputmode="tel" autocomplete="tel" maxlength="18" required><span>Телефон</span></label>
         <label class="field"><input type="text" name="need" placeholder=" "><span>Какое оборудование нужно</span></label>
-        <label class="check"><input type="checkbox" name="agree" required><i></i>Согласен на&nbsp;обработку персональных данных</label>
+        <label class="check"><input type="checkbox" name="agree" required><i></i><span>Согласен с&nbsp;<a href="privacy.html" target="_blank" rel="noopener">политикой конфиденциальности</a> и&nbsp;на&nbsp;обработку персональных данных</span></label>
         <button class="btn btn--white btn--sm" type="submit"><span>Получить предложение</span><svg class="ic ic--16"><use href="#i-arrow"/></svg></button>
         <div class="form__done" aria-live="polite"><b>Заявка отправлена</b>Перезвоним в&nbsp;течение рабочего дня.</div>
       </form>
@@ -191,27 +192,27 @@
       </div>
       <div class="footer__col footer__col--goods">
         <span class="footer__head">Товары</span>
-        <a href="category.html">Линии раскряжевки и&nbsp;распиловки бревен</a>
-        <a href="category.html">Окорочные станки</a>
-        <a href="category.html">Стопоукладчики</a>
-        <a href="category.html">Сушилки шпона</a>
-        <a href="category.html">Шлифование</a>
-        <a href="category.html">Лущение шпона</a>
-        <a href="category.html">Латофлекс</a>
-        <a href="category.html">Прессование фанеры</a>
-        <a href="category.html">Гнутоклееные пресса</a>
+        <a href="category-linii-raspilovki.html">Линии раскряжевки и&nbsp;распиловки бревен</a>
+        <a href="category-okorka.html">Окорочные станки</a>
+        <a href="category-stopoukladchik.html">Стопоукладчики</a>
+        <a href="category-sushilki.html">Сушилки шпона</a>
+        <a href="category-shlifovanie.html">Шлифование</a>
+        <a href="category-luchenie.html">Лущение шпона</a>
+        <a href="category-latofleks.html">Латофлекс</a>
+        <a href="category-pressovanie-faneri.html">Прессование фанеры</a>
+        <a href="category-gnutokleenie-pressa.html">Гнутоклееные пресса</a>
       </div>
       <div class="footer__col footer__col--goods2">
         <span class="footer__head">&nbsp;</span>
-        <a href="category.html">Ремонт шпона</a>
-        <a href="category.html">Дробление отходов</a>
-        <a href="category.html">Клеенанесение</a>
-        <a href="category.html">Форматно обрезные станки</a>
-        <a href="category.html">Линии ДСП</a>
-        <a href="category.html">Ламинирование плит</a>
-        <a href="category.html">Станки с&nbsp;ЧПУ</a>
-        <a href="category.html">Станки «шип-паз»</a>
-        <a href="category.html">Гидравлические подъемники</a>
+        <a href="category-remont-shpona.html">Ремонт шпона</a>
+        <a href="category-drobilki.html">Дробление отходов</a>
+        <a href="category-kleenanesenie.html">Клеенанесение</a>
+        <a href="category-obrezka-faneri.html">Форматно обрезные станки</a>
+        <a href="category-linii-dsp.html">Линии ДСП</a>
+        <a href="category-laminirovanie.html">Ламинирование плит</a>
+        <a href="category-stanki-s-chpu.html">Станки с&nbsp;ЧПУ</a>
+        <a href="category-stanki-ship-paz.html">Станки «шип-паз»</a>
+        <a href="category-gidro-podemniki.html">Гидравлические подъемники</a>
       </div>
       <div class="footer__col footer__col--client">
         <span class="footer__head">Клиенту</span>
