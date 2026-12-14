@@ -52,20 +52,19 @@
       <span class="logo__text">Fanpline</span>
     </a>
     <nav class="nav" aria-label="Главное меню">
-      <a class="nav__link" href="https://fanpline.ru/shop/">Каталог</a>
-      <a class="nav__link" href="#engineering">Инжиниринг</a>
-      <a class="nav__link" href="#service">Доставка и&nbsp;оплата</a>
-      <a class="nav__link" href="https://fanpline.ru/about/">О&nbsp;компании</a>
-      <a class="nav__link" href="https://fanpline.ru/contact/">Контакты</a>
+      <a class="nav__link" href="catalog.html">Каталог</a>
+      <a class="nav__link" href="engineering.html">Инжиниринг</a>
+      <a class="nav__link" href="delivery.html">Доставка и&nbsp;оплата</a>
+      <a class="nav__link" href="about.html">О&nbsp;компании</a>
+      <a class="nav__link" href="contacts.html">Контакты</a>
     </nav>
     <div class="header__actions">
       <!-- WooCommerce: get_product_search_form() -->
-      <form class="search" role="search" action="https://fanpline.ru/" method="get">
+      <form class="search" role="search" action="search.html" method="get">
         <svg class="ic ic--16 c-muted"><use href="#i-search"/></svg>
         <input class="search__input" type="search" name="s" placeholder="Название или модель" aria-label="Поиск товаров">
-        <input type="hidden" name="post_type" value="product">
       </form>
-      <a class="fav-btn" href="https://fanpline.ru/wishlist/" aria-label="Избранное">
+      <a class="fav-btn" href="favorites.html" aria-label="Избранное">
         <svg class="ic ic--18"><use href="#i-heart"/></svg><span class="fav-btn__count" data-fav-count>0</span>
       </a>
       <a class="btn btn--green btn--sm" href="#lead"><span>Оставить заявку</span></a>
@@ -77,11 +76,11 @@
 <!-- Мобильное меню -->
 <div class="mmenu" data-mmenu aria-hidden="true">
   <nav class="mmenu__nav">
-    <a href="https://fanpline.ru/shop/">Каталог</a>
-    <a href="#engineering">Инжиниринг</a>
-    <a href="#service">Доставка и&nbsp;оплата</a>
-    <a href="https://fanpline.ru/about/">О&nbsp;компании</a>
-    <a href="https://fanpline.ru/contact/">Контакты</a>
+    <a href="catalog.html">Каталог</a>
+    <a href="engineering.html">Инжиниринг</a>
+    <a href="delivery.html">Доставка и&nbsp;оплата</a>
+    <a href="about.html">О&nbsp;компании</a>
+    <a href="contacts.html">Контакты</a>
   </nav>
   <div class="mmenu__foot">
     <a class="mmenu__phone" href="tel:+78002500851">+7 800 250 08 51</a>
@@ -106,7 +105,7 @@
       </h1>
       <div class="hero__aside">
         <p class="hero__lead" data-hero-fade>Подбираем, поставляем и&nbsp;запускаем станки и&nbsp;линии&nbsp;— от&nbsp;раскряжёвки брёвен до&nbsp;ламинирования плит.</p>
-        <a class="btn btn--green" href="https://fanpline.ru/shop/" data-hero-fade><span>Список оборудования</span><svg class="ic ic--18"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--green" href="catalog.html" data-hero-fade><span>Список оборудования</span><svg class="ic ic--18"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
   </div>
@@ -125,7 +124,7 @@
 
     <!-- WooCommerce: product_cat, вывод через get_terms() -->
     <div class="bento">
-      <a class="tile tile--xl" href="https://fanpline.ru/product-category/luchenie/" data-tilt
+      <a class="tile tile--xl" href="category.html" data-tilt
          data-hotspots='[{"x":36,"y":30,"t":"Лущильный узел"},{"x":60,"y":66,"t":"Привод"},{"x":83,"y":42,"t":"Пульт управления"}]'>
         <span class="grain tile__grain" aria-hidden="true"></span>
         <span class="tile__stage"><span class="tile__media" style="--ar:1400/748"><img src="assets/img/lathe.webp" width="1400" height="748" alt="Станок для лущения шпона" loading="lazy"></span></span>
@@ -134,7 +133,7 @@
         <span class="tile__meta"><b>Лущение шпона</b><small>15&nbsp;позиций</small></span>
         <span class="tile__go"><svg class="ic ic--16"><use href="#i-arrow"/></svg></span>
       </a>
-      <a class="tile tile--sm" href="https://fanpline.ru/product-category/shlifovanie/" data-tilt
+      <a class="tile tile--sm" href="category.html" data-tilt
          data-hotspots='[{"x":24,"y":50,"t":"Шлифовальный узел"},{"x":88,"y":20,"t":"Двигатели"}]'>
         <span class="grain tile__grain" aria-hidden="true"></span>
         <span class="tile__stage"><span class="tile__media" style="--ar:920/992"><img src="assets/img/sander.webp" width="920" height="992" alt="Шлифовальный станок" loading="lazy"></span></span>
@@ -143,7 +142,7 @@
         <span class="tile__meta"><b>Шлифование</b><small>10&nbsp;позиций</small></span>
         <span class="tile__go"><svg class="ic ic--16"><use href="#i-arrow"/></svg></span>
       </a>
-      <a class="tile tile--sm" href="https://fanpline.ru/product-category/pressovanie-faneri/" data-tilt
+      <a class="tile tile--sm" href="category.html" data-tilt
          data-hotspots='[{"x":66,"y":40,"t":"Плиты пресса"},{"x":17,"y":70,"t":"Гидростанция"}]'>
         <span class="grain tile__grain" aria-hidden="true"></span>
         <span class="tile__stage"><span class="tile__media" style="--ar:1351/985"><img src="assets/img/press.webp" width="1351" height="985" alt="Пресс для фанеры" loading="lazy"></span></span>
@@ -153,7 +152,7 @@
         <span class="tile__go"><svg class="ic ic--16"><use href="#i-arrow"/></svg></span>
       </a>
 
-      <a class="tile" href="https://fanpline.ru/product-category/linii-raspilovki/" data-tilt
+      <a class="tile" href="category.html" data-tilt
          data-hotspots='[{"x":80,"y":22,"t":"Пильный узел"},{"x":30,"y":64,"t":"Подающий конвейер"}]'>
         <span class="grain tile__grain" aria-hidden="true"></span>
         <span class="tile__stage"><span class="tile__media" style="--ar:1400/854"><img src="assets/img/sawline.webp" width="1400" height="854" alt="Линия распиловки бревен" loading="lazy"></span></span>
@@ -162,7 +161,7 @@
         <span class="tile__meta"><b>Раскряжевка и&nbsp;распиловка</b><small>8&nbsp;позиций</small></span>
         <span class="tile__go"><svg class="ic ic--16"><use href="#i-arrow"/></svg></span>
       </a>
-      <a class="tile" href="https://fanpline.ru/product-category/sushilki/" data-tilt
+      <a class="tile" href="category.html" data-tilt
          data-hotspots='[{"x":50,"y":48,"t":"Секции сушки"},{"x":42,"y":9,"t":"Гидроцилиндры"}]'>
         <span class="grain tile__grain" aria-hidden="true"></span>
         <span class="tile__stage"><span class="tile__media" style="--ar:805/1013"><img src="assets/img/dryer.webp" width="805" height="1013" alt="Сушилка шпона" loading="lazy"></span></span>
@@ -171,7 +170,7 @@
         <span class="tile__meta"><b>Сушилки шпона</b><small>8&nbsp;позиций</small></span>
         <span class="tile__go"><svg class="ic ic--16"><use href="#i-arrow"/></svg></span>
       </a>
-      <a class="tile" href="https://fanpline.ru/product-category/kleenanesenie/" data-tilt
+      <a class="tile" href="category.html" data-tilt
          data-hotspots='[{"x":30,"y":22,"t":"Клеевые вальцы"},{"x":74,"y":62,"t":"Роликовый стол"}]'>
         <span class="grain tile__grain" aria-hidden="true"></span>
         <span class="tile__stage"><span class="tile__media" style="--ar:1400/786"><img src="assets/img/glue.webp" width="1400" height="786" alt="Клеенаносящий станок" loading="lazy"></span></span>
@@ -181,7 +180,7 @@
         <span class="tile__go"><svg class="ic ic--16"><use href="#i-arrow"/></svg></span>
       </a>
 
-      <a class="tile" href="https://fanpline.ru/product-category/drobilki/" data-tilt
+      <a class="tile" href="category.html" data-tilt
          data-hotspots='[{"x":34,"y":42,"t":"Дробильная камера"},{"x":84,"y":36,"t":"Шкаф управления"}]'>
         <span class="grain tile__grain" aria-hidden="true"></span>
         <span class="tile__stage"><span class="tile__media" style="--ar:1400/743"><img src="assets/img/chipper.webp" width="1400" height="743" alt="Дробилка отходов" loading="lazy"></span></span>
@@ -190,7 +189,7 @@
         <span class="tile__meta"><b>Дробление отходов</b><small>5&nbsp;позиций</small></span>
         <span class="tile__go"><svg class="ic ic--16"><use href="#i-arrow"/></svg></span>
       </a>
-      <a class="tile" href="https://fanpline.ru/product-category/okorka/" data-tilt
+      <a class="tile" href="category.html" data-tilt
          data-hotspots='[{"x":46,"y":40,"t":"Окорочные валы"},{"x":84,"y":22,"t":"Привод"}]'>
         <span class="grain tile__grain" aria-hidden="true"></span>
         <span class="tile__stage"><span class="tile__media" style="--ar:1400/700"><img src="assets/img/debarker.webp" width="1400" height="700" alt="Окорочный станок" loading="lazy"></span></span>
@@ -199,7 +198,7 @@
         <span class="tile__meta"><b>Окорочные станки</b><small>4&nbsp;позиции</small></span>
         <span class="tile__go"><svg class="ic ic--16"><use href="#i-arrow"/></svg></span>
       </a>
-      <a class="tile" href="https://fanpline.ru/product-category/linii-dsp/" data-tilt
+      <a class="tile" href="category.html" data-tilt
          data-hotspots='[{"x":20,"y":26,"t":"Бункер"},{"x":76,"y":34,"t":"Пресс"}]'>
         <span class="grain tile__grain" aria-hidden="true"></span>
         <span class="tile__stage"><span class="tile__media" style="--ar:1400/702"><img src="assets/img/dsp.webp" width="1400" height="702" alt="Линия ДСП" loading="lazy"></span></span>
@@ -213,17 +212,17 @@
         <span class="grain" aria-hidden="true"></span>
         <p class="more__title">Ещё 9&nbsp;<br>категорий</p>
         <div class="more__pills">
-          <a class="pill" href="https://fanpline.ru/product-category/obrezka-faneri/">Форматно обрезные станки</a>
-          <a class="pill" href="https://fanpline.ru/product-category/laminirovanie/">Ламинирование плит</a>
-          <a class="pill" href="https://fanpline.ru/product-category/stanki-s-chpu/">Станки с&nbsp;ЧПУ</a>
-          <a class="pill" href="https://fanpline.ru/product-category/stopoukladchik/">Стопоукладчики</a>
-          <a class="pill" href="https://fanpline.ru/product-category/remont-shpona/">Ремонт шпона</a>
-          <a class="pill" href="https://fanpline.ru/product-category/gnutokleenie-pressa/">Гнутоклееные пресса</a>
-          <a class="pill" href="https://fanpline.ru/product-category/latofleks/">Латофлекс</a>
-          <a class="pill" href="https://fanpline.ru/product-category/stanki-ship-paz/">Станки «шип-паз»</a>
-          <a class="pill" href="https://fanpline.ru/product-category/gidro-podemniki/">Гидравлические подъемники</a>
+          <a class="pill" href="category.html">Форматно обрезные станки</a>
+          <a class="pill" href="category.html">Ламинирование плит</a>
+          <a class="pill" href="category.html">Станки с&nbsp;ЧПУ</a>
+          <a class="pill" href="category.html">Стопоукладчики</a>
+          <a class="pill" href="category.html">Ремонт шпона</a>
+          <a class="pill" href="category.html">Гнутоклееные пресса</a>
+          <a class="pill" href="category.html">Латофлекс</a>
+          <a class="pill" href="category.html">Станки «шип-паз»</a>
+          <a class="pill" href="category.html">Гидравлические подъемники</a>
         </div>
-        <a class="btn btn--lime btn--sm" href="https://fanpline.ru/shop/"><span>Весь каталог</span><svg class="ic ic--16"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--lime btn--sm" href="catalog.html"><span>Весь каталог</span><svg class="ic ic--16"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
   </div>
@@ -281,10 +280,10 @@
   <div class="container">
     <div class="section-head section-head--row">
       <h2 class="h2">Популярное оборудование</h2>
-      <a class="btn btn--grey btn--sm" href="https://fanpline.ru/shop/"><span>Список оборудования</span><svg class="ic ic--16"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn--grey btn--sm" href="catalog.html"><span>Список оборудования</span><svg class="ic ic--16"><use href="#i-arrow"/></svg></a>
     </div>
     <ul class="products">
-      <li class="product">
+      <li class="product" data-id="shpon2600">
         <div class="product__image">
           <span class="grain" aria-hidden="true"></span>
           <img src="assets/img/hero-line.webp" width="1400" height="619" alt="Линия для изготовления шпона" loading="lazy">
@@ -292,12 +291,12 @@
         </div>
         <div class="product__body">
           <span class="product__cat">Лущение шпона</span>
-          <a class="product__title" href="#">Линия для&nbsp;изготовления шпона на&nbsp;2600 мм</a>
+          <a class="product__title" href="product.html?id=shpon2600">Линия для&nbsp;изготовления шпона на&nbsp;2600 мм</a>
           <span class="product__price">13 000 000 ₽</span>
-          <a class="btn-more" href="#"><span>Подробнее</span><i><svg class="ic ic--18"><use href="#i-right"/></svg></i></a>
+          <a class="btn-more" href="product.html?id=shpon2600"><span>Подробнее</span><i><svg class="ic ic--18"><use href="#i-right"/></svg></i></a>
         </div>
       </li>
-      <li class="product">
+      <li class="product" data-id="by215">
         <div class="product__image">
           <span class="grain" aria-hidden="true"></span>
           <img src="assets/img/press.webp" width="1351" height="985" alt="Горячий пресс для фанеры" loading="lazy">
@@ -305,12 +304,12 @@
         </div>
         <div class="product__body">
           <span class="product__cat">Прессование фанеры</span>
-          <a class="product__title" href="#">Горячий пресс для&nbsp;фанеры BY215x5, 2440×1220</a>
+          <a class="product__title" href="product.html?id=by215">Горячий пресс для&nbsp;фанеры BY215x5, 2440×1220</a>
           <span class="product__price">4 850 000 ₽</span>
-          <a class="btn-more" href="#"><span>Подробнее</span><i><svg class="ic ic--18"><use href="#i-right"/></svg></i></a>
+          <a class="btn-more" href="product.html?id=by215"><span>Подробнее</span><i><svg class="ic ic--18"><use href="#i-right"/></svg></i></a>
         </div>
       </li>
-      <li class="product">
+      <li class="product" data-id="mm5613">
         <div class="product__image">
           <span class="grain" aria-hidden="true"></span>
           <img src="assets/img/sander.webp" width="920" height="992" alt="Двухсторонний шлифовальный станок" loading="lazy">
@@ -318,12 +317,12 @@
         </div>
         <div class="product__body">
           <span class="product__cat">Шлифование</span>
-          <a class="product__title" href="#">Двухсторонний шлифовальный станок MM5613</a>
+          <a class="product__title" href="product.html?id=mm5613">Двухсторонний шлифовальный станок MM5613</a>
           <span class="product__price">7 366 000 ₽</span>
-          <a class="btn-more" href="#"><span>Подробнее</span><i><svg class="ic ic--18"><use href="#i-right"/></svg></i></a>
+          <a class="btn-more" href="product.html?id=mm5613"><span>Подробнее</span><i><svg class="ic ic--18"><use href="#i-right"/></svg></i></a>
         </div>
       </li>
-      <li class="product">
+      <li class="product" data-id="art1515">
         <div class="product__image">
           <span class="grain" aria-hidden="true"></span>
           <img src="assets/img/cnc.webp" width="1400" height="940" alt="Станок 5-осевой с ЧПУ" loading="lazy">
@@ -331,9 +330,9 @@
         </div>
         <div class="product__body">
           <span class="product__cat">Станки с&nbsp;ЧПУ</span>
-          <a class="product__title" href="#">Станок 5-осевой с&nbsp;ЧПУ ART 1515&nbsp;A-5</a>
+          <a class="product__title" href="product.html?id=art1515">Станок 5-осевой с&nbsp;ЧПУ ART 1515&nbsp;A-5</a>
           <span class="product__price">10 366 629 ₽</span>
-          <a class="btn-more" href="#"><span>Подробнее</span><i><svg class="ic ic--18"><use href="#i-right"/></svg></i></a>
+          <a class="btn-more" href="product.html?id=art1515"><span>Подробнее</span><i><svg class="ic ic--18"><use href="#i-right"/></svg></i></a>
         </div>
       </li>
     </ul>
@@ -474,35 +473,35 @@
       </div>
       <div class="footer__col footer__col--goods">
         <span class="footer__head">Товары</span>
-        <a href="https://fanpline.ru/product-category/linii-raspilovki/">Линии раскряжевки и&nbsp;распиловки бревен</a>
-        <a href="https://fanpline.ru/product-category/okorka/">Окорочные станки</a>
-        <a href="https://fanpline.ru/product-category/stopoukladchik/">Стопоукладчики</a>
-        <a href="https://fanpline.ru/product-category/sushilki/">Сушилки шпона</a>
-        <a href="https://fanpline.ru/product-category/shlifovanie/">Шлифование</a>
-        <a href="https://fanpline.ru/product-category/luchenie/">Лущение шпона</a>
-        <a href="https://fanpline.ru/product-category/latofleks/">Латофлекс</a>
-        <a href="https://fanpline.ru/product-category/pressovanie-faneri/">Прессование фанеры</a>
-        <a href="https://fanpline.ru/product-category/gnutokleenie-pressa/">Гнутоклееные пресса</a>
+        <a href="category.html">Линии раскряжевки и&nbsp;распиловки бревен</a>
+        <a href="category.html">Окорочные станки</a>
+        <a href="category.html">Стопоукладчики</a>
+        <a href="category.html">Сушилки шпона</a>
+        <a href="category.html">Шлифование</a>
+        <a href="category.html">Лущение шпона</a>
+        <a href="category.html">Латофлекс</a>
+        <a href="category.html">Прессование фанеры</a>
+        <a href="category.html">Гнутоклееные пресса</a>
       </div>
       <div class="footer__col footer__col--goods2">
         <span class="footer__head">&nbsp;</span>
-        <a href="https://fanpline.ru/product-category/remont-shpona/">Ремонт шпона</a>
-        <a href="https://fanpline.ru/product-category/drobilki/">Дробление отходов</a>
-        <a href="https://fanpline.ru/product-category/kleenanesenie/">Клеенанесение</a>
-        <a href="https://fanpline.ru/product-category/obrezka-faneri/">Форматно обрезные станки</a>
-        <a href="https://fanpline.ru/product-category/linii-dsp/">Линии ДСП</a>
-        <a href="https://fanpline.ru/product-category/laminirovanie/">Ламинирование плит</a>
-        <a href="https://fanpline.ru/product-category/stanki-s-chpu/">Станки с&nbsp;ЧПУ</a>
-        <a href="https://fanpline.ru/product-category/stanki-ship-paz/">Станки «шип-паз»</a>
-        <a href="https://fanpline.ru/product-category/gidro-podemniki/">Гидравлические подъемники</a>
+        <a href="category.html">Ремонт шпона</a>
+        <a href="category.html">Дробление отходов</a>
+        <a href="category.html">Клеенанесение</a>
+        <a href="category.html">Форматно обрезные станки</a>
+        <a href="category.html">Линии ДСП</a>
+        <a href="category.html">Ламинирование плит</a>
+        <a href="category.html">Станки с&nbsp;ЧПУ</a>
+        <a href="category.html">Станки «шип-паз»</a>
+        <a href="category.html">Гидравлические подъемники</a>
       </div>
       <div class="footer__col footer__col--client">
         <span class="footer__head">Клиенту</span>
         <a href="./">Главная страница</a>
-        <a href="https://fanpline.ru/about/">О&nbsp;компании Фанплайн</a>
-        <a href="https://fanpline.ru/shop/">Список оборудования</a>
-        <a href="https://fanpline.ru/contact/">Контакты</a>
-        <a href="https://fanpline.ru/wishlist/">Избранное</a>
+        <a href="about.html">О&nbsp;компании Фанплайн</a>
+        <a href="catalog.html">Список оборудования</a>
+        <a href="contacts.html">Контакты</a>
+        <a href="favorites.html">Избранное</a>
       </div>
       <div class="footer__col footer__col--help">
         <span class="footer__head">Как мы можем вам помочь?</span>
@@ -518,7 +517,7 @@
     </div>
     <div class="footer__bottom">
       <span>© ООО «ФАНПЛАЙН+»</span>
-      <span class="footer__links"><a href="https://fanpline.ru/privacy-policy/">Политика конфиденциальности</a><a href="#">Создание сайтов</a></span>
+      <span class="footer__links"><a href="privacy.html">Политика конфиденциальности</a><a href="#">Создание сайтов</a></span>
     </div>
     <div class="footer__wordmark" aria-hidden="true">
       <span class="footer__word">FANPLINE</span>
@@ -531,5 +530,7 @@
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/vendor/lenis.min.js" defer></script>
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/products.js" defer></script>
+<script src="assets/js/shop.js" defer></script>
 </body>
 </html>

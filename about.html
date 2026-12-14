@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>О&nbsp;компании&nbsp;— Фанплайн</title>
+<meta name="description" content="Фанплайн поставляет деревообрабатывающее оборудование из Китая для предприятий России и СНГ.">
+<link rel="icon" href="assets/icons/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oswald:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/main.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+<link rel="stylesheet" href="assets/css/mobile.css" media="(max-width: 760px)">
+<link rel="stylesheet" href="assets/css/pages-mobile.css" media="(max-width: 760px)">
+</head>
+<body class="page page--about">
+
+<!-- Иконки (спрайт). В WordPress — в header.php или отдельным include -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M4.667 11.333L11.333 4.667M5.333 4.667h6v6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-right" viewBox="0 0 18 18"><path d="M3.75 9h10.5M9.75 4.5L14.25 9l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 16 16"><path d="M12.667 9.333C13.66 8.36 14.667 7.193 14.667 5.667A3.667 3.667 0 0 0 11 2c-1.173 0-2 .333-3 1.333C7 2.333 6.173 2 5 2a3.667 3.667 0 0 0-3.667 3.667c0 1.533 1 2.7 2 3.666L8 14l4.667-4.667z" fill="var(--heart-fill, none)" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 16 16"><circle cx="7.333" cy="7.333" r="5.333" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M14 14l-2.867-2.867" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 14 14"><path d="M12.833 9.87v1.75a1.167 1.167 0 0 1-1.271 1.167 11.545 11.545 0 0 1-5.035-1.791 11.375 11.375 0 0 1-3.5-3.5 11.545 11.545 0 0 1-1.79-5.058 1.167 1.167 0 0 1 1.16-1.271h1.75a1.167 1.167 0 0 1 1.167 1.003c.074.56.211 1.11.408 1.639a1.167 1.167 0 0 1-.262 1.231l-.741.741a9.333 9.333 0 0 0 3.5 3.5l.741-.741a1.167 1.167 0 0 1 1.231-.262c.53.197 1.08.334 1.64.408a1.167 1.167 0 0 1 1.002 1.184z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-whatsapp" viewBox="0 0 16 16"><path d="M8 1.333a6.667 6.667 0 0 0-5.75 10.04l-.917 3.294 3.374-.886A6.667 6.667 0 1 0 8 1.333zm3.37 9.37c-.14.396-.83.758-1.144.79-.293.03-.66.043-1.066-.068a9.76 9.76 0 0 1-.966-.357c-1.7-.734-2.81-2.446-2.894-2.56-.085-.113-.692-.92-.692-1.756 0-.836.438-1.247.594-1.417a.623.623 0 0 1 .452-.212c.113 0 .226.001.325.006.104.005.244-.04.382.29.14.34.48 1.176.523 1.261.042.085.07.184.014.297-.057.113-.085.184-.17.283-.084.099-.178.221-.254.297-.085.084-.173.176-.074.346.099.17.44.726.945 1.176.65.58 1.197.76 1.367.844.17.085.27.071.368-.042.1-.113.425-.495.538-.665.113-.17.226-.142.382-.085.155.057.99.467 1.16.552.17.085.283.127.325.198.043.07.043.41-.098.806z" fill="currentColor"/></symbol>
+  <symbol id="i-telegram" viewBox="0 0 16 16"><path d="M14.267 1.4L1.733 6.2a.4.4 0 0 0 0 .733L5.667 8.4l6-4.4L7.2 9.067V12.8a.4.4 0 0 0 .667.267l2-2 2.4 1.8a.4.4 0 0 0 .666-.267L14.8 1.867a.4.4 0 0 0-.533-.467z" fill="currentColor"/></symbol>
+  <symbol id="i-hex" viewBox="0 0 45 52"><path d="M22.5 1.5L43.5 13.6V38.4L22.5 50.5L1.5 38.4V13.6Z" fill="var(--hex-fill, none)" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="currentColor"/><path d="M5.5 9.2l2.3 2.3 4.7-4.9" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 26 26"><path d="M1.1 6A1.6 1.6 0 0 1 2.7 4.3h10.8a1.6 1.6 0 0 1 1.7 1.7v11.3H1.1zM16.3 8.7h3.9c.5 0 1 .2 1.3.6l3.1 4.3c.2.3.3.6.3 1v2.8h-8.6z" fill="currentColor"/><circle cx="6.5" cy="19" r="2.8" fill="currentColor"/><circle cx="19" cy="19" r="2.8" fill="currentColor"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 26 26"><path d="M13 2.2L4.3 5.4V13c0 5.4 3.7 9.2 8.7 10.8 5-1.6 8.7-5.4 8.7-10.8V5.4z" fill="currentColor"/><path d="M9.2 13l2.7 2.7 4.9-5.4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-card" viewBox="0 0 26 26"><path d="M4.9 5.4h16.2a2.7 2.7 0 0 1 2.7 2.7v1.6H2.2V8.1a2.7 2.7 0 0 1 2.7-2.7zM2.2 12.5h21.6v5.4a2.7 2.7 0 0 1-2.7 2.7H4.9a2.7 2.7 0 0 1-2.7-2.7z" fill="currentColor"/></symbol>
+  <symbol id="i-close" viewBox="0 0 16 16"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 16 16"><path d="M3 8h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-down" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-left" viewBox="0 0 18 18"><path d="M14.25 9H3.75M8.25 4.5L3.75 9l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 18 18"><rect x="2" y="3.5" width="14" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2.5 5l6.5 5 6.5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 18 18"><path d="M9 16.5s5.25-4.5 5.25-9A5.25 5.25 0 0 0 3.75 7.5c0 4.5 5.25 9 5.25 9z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="7.5" r="1.9" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 5v4.2l2.6 1.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M2.5 3.5h2.6l2.2 11h10.5l2.3-7.5H6.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="19" r="1.6" fill="currentColor"/><circle cx="17" cy="19" r="1.6" fill="currentColor"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 16 16"><path d="M4 1.8h5.2L12.5 5v9.2H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 1.8V5h3.5M6 8.5h4.5M6 11h4.5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+</svg>
+
+<div class="progress" aria-hidden="true"><span></span></div>
+
+<!-- ============ header.php ============ -->
+<div class="topbar">
+  <div class="container topbar__inner">
+    <div class="topbar__group">
+      <a class="topbar__phone" href="tel:+78002500851"><svg class="ic ic--14 c-lime"><use href="#i-phone"/></svg>+7 800 250 08 51</a>
+      <span class="topbar__muted">09:00–20:00</span>
+      <a class="topbar__muted link-u" href="mailto:fanpline@gmail.com">fanpline@gmail.com</a>
+    </div>
+    <div class="topbar__group topbar__group--msg">
+      <a class="topbar__msg link-u" href="https://wa.me/79842733818" target="_blank" rel="noopener"><svg class="ic ic--16 c-lime"><use href="#i-whatsapp"/></svg>WhatsApp</a>
+      <a class="topbar__msg link-u" href="https://t.me/DmitryiZA" target="_blank" rel="noopener"><svg class="ic ic--16 c-lime"><use href="#i-telegram"/></svg>Telegram</a>
+    </div>
+  </div>
+</div>
+
+<header class="header" data-header>
+  <div class="container header__inner">
+    <a class="logo" href="./" aria-label="Фанплайн — на главную">
+      <img class="logo__mark" src="assets/icons/logo.svg" width="50" height="52" alt="">
+      <span class="logo__text">Fanpline</span>
+    </a>
+    <nav class="nav" aria-label="Главное меню">
+      <a class="nav__link" href="catalog.html">Каталог</a>
+      <a class="nav__link" href="engineering.html">Инжиниринг</a>
+      <a class="nav__link" href="delivery.html">Доставка и&nbsp;оплата</a>
+      <a class="nav__link" href="about.html">О&nbsp;компании</a>
+      <a class="nav__link" href="contacts.html">Контакты</a>
+    </nav>
+    <div class="header__actions">
+      <!-- WooCommerce: get_product_search_form() -->
+      <form class="search" role="search" action="search.html" method="get">
+        <svg class="ic ic--16 c-muted"><use href="#i-search"/></svg>
+        <input class="search__input" type="search" name="s" placeholder="Название или модель" aria-label="Поиск товаров">
+      </form>
+      <a class="fav-btn" href="favorites.html" aria-label="Избранное">
+        <svg class="ic ic--18"><use href="#i-heart"/></svg><span class="fav-btn__count" data-fav-count>0</span>
+      </a>
+      <a class="btn btn--green btn--sm" href="#lead"><span>Оставить заявку</span></a>
+      <button class="burger" type="button" aria-label="Меню" aria-expanded="false" data-burger><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<!-- Мобильное меню -->
+<div class="mmenu" data-mmenu aria-hidden="true">
+  <nav class="mmenu__nav">
+    <a href="catalog.html">Каталог</a>
+    <a href="engineering.html">Инжиниринг</a>
+    <a href="delivery.html">Доставка и&nbsp;оплата</a>
+    <a href="about.html">О&nbsp;компании</a>
+    <a href="contacts.html">Контакты</a>
+  </nav>
+  <div class="mmenu__foot">
+    <a class="mmenu__phone" href="tel:+78002500851">+7 800 250 08 51</a>
+    <a class="btn btn--lime" href="#lead"><span>Оставить заявку</span></a>
+  </div>
+</div>
+<!-- ============ /header.php ============ -->
+
+<main>
+
+<section class="phero" data-phero>
+  <div class="container phero__inner">
+    <div class="phero__text">
+      <nav class="crumbs" aria-label="Хлебные крошки"><a href="./">Главная</a><i>/</i><span aria-current="page">О&nbsp;компании</span></nav>
+      <h1 class="phero__title">О&nbsp;компании <br>Фанплайн</h1>
+      
+      <div class="phero__tags"><span class="tag tag--dark">Поставка из&nbsp;Китая</span><span class="tag">Россия и&nbsp;СНГ</span><span class="tag">Гарантия завода</span></div>
+    </div>
+    <div class="phero__ill" aria-hidden="true"><svg class="ill" viewBox="0 0 520 260" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" style="--d:0.00s" d="M40 128V88L100 128V88L160 128V88L220 128V88L280 128V88L340 128V230H40V128Z"/><path pathLength="1" style="--d:0.05s" d="M60 158H100V188H60V158Z"/><path pathLength="1" style="--d:0.10s" d="M130 158H170V188H130V158Z"/><path pathLength="1" style="--d:0.15s" d="M200 158H240V188H200V158Z"/><path pathLength="1" style="--d:0.20s" d="M270 168H322V230H270V168Z"/><path pathLength="1" style="--d:0.25s" d="M296 168V230"/><path pathLength="1" style="--d:0.30s" d="M350 50H376V230H350V50Z"/><path pathLength="1" style="--d:0.35s" d="M350 72H376M350 94H376"/><g class="ill__smoke"><circle pathLength="1" style="--d:0.40s" cx="363" cy="34" r="7"/></g><g class="ill__smoke"><circle pathLength="1" style="--d:0.45s" cx="381" cy="18" r="10"/></g><path pathLength="1" style="--d:0.50s" d="M450 38L486.5 59V101L450 122L413.5 101V59L450 38Z"/><path pathLength="1" style="--d:0.55s" d="M450 80L413.5 59M450 80L486.5 59M450 80V122"/><path pathLength="1" style="--d:0.60s" d="M408 205H430V230H408V205Z"/><path pathLength="1" style="--d:0.65s" d="M440 185H462V230H440V185Z"/><path pathLength="1" style="--d:0.70s" d="M472 165H494V230H472V165Z"/><path pathLength="1" style="--d:0.75s" d="M400 230H504"/></svg></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="intro">
+      <p class="intro__lead">Поставляем деревообрабатывающее оборудование из&nbsp;Китая для&nbsp;предприятий России и&nbsp;СНГ&nbsp;— от&nbsp;отдельных станков до&nbsp;линий полного цикла.</p>
+      <div class="intro__text">
+        <p>Работаем напрямую с&nbsp;заводами-изготовителями, поэтому на&nbsp;всё оборудование действует гарантия завода-поставщика, а&nbsp;запчасти и&nbsp;комплекты быстроизнашивающихся деталей поставляем вместе со&nbsp;станками.</p>
+        <p>Инженеры компании подбирают оборудование под&nbsp;ваше сырьё и&nbsp;объёмы, проверяют его на&nbsp;заводе и&nbsp;сопровождают запуск.</p>
+      </div>
+    </div>
+    <ul class="stats" data-stats><li class="stat stat--green"><b data-count="18">18</b><span>категорий оборудования в&nbsp;каталоге</span></li><li class="stat"><b>РФ + СНГ</b><span>география поставок</span></li><li class="stat"><b>Под&nbsp;ключ</b><span>от&nbsp;проекта до&nbsp;запуска линии</span></li><li class="stat"><b>Гарантия</b><span>завода-изготовителя на&nbsp;всё оборудование</span></li></ul>
+    <div class="photos" data-spot>
+      <span class="grain" aria-hidden="true"></span>
+      <span class="photos__label">Здесь&nbsp;— реальное фото: склад, отгрузка или&nbsp;запуск линии у&nbsp;клиента</span>
+      <div class="photos__row"><img src="assets/img/press.webp" width="1351" height="985" alt="Горячий пресс для фанеры" loading="lazy"><img src="assets/img/lathe.webp" width="1400" height="748" alt="Станок для лущения шпона" loading="lazy"><img src="assets/img/trimsaw.webp" width="1400" height="696" alt="Форматно-обрезной станок" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--dark">
+  <div class="container">
+    <div class="shead shead--dark">
+      <div><span class="eyebrow c-lime">Что мы делаем</span><h2 class="h2 c-white">Для&nbsp;вас специалисты <br>нашей компании</h2></div>
+      <p>Берём на&nbsp;себя весь путь оборудования&nbsp;— от&nbsp;выбора завода до&nbsp;обучения ваших операторов.</p>
+    </div>
+    <ol class="bcards"><li class="bcard" data-spot><span class="grain" aria-hidden="true"></span><span class="c-lime">01</span><h3>Подберут варианты поставщиков</h3><p>Сравним заводы по&nbsp;цене, срокам и&nbsp;качеству</p></li><li class="bcard" data-spot><span class="grain" aria-hidden="true"></span><span class="c-lime">02</span><h3>Определят степень автоматизации</h3><p>Под&nbsp;ваш бюджет и&nbsp;требуемую производительность</p></li><li class="bcard" data-spot><span class="grain" aria-hidden="true"></span><span class="c-lime">03</span><h3>Подберут оборудование</h3><p>Под&nbsp;сырьё, объёмы и&nbsp;площадь цеха</p></li><li class="bcard" data-spot><span class="grain" aria-hidden="true"></span><span class="c-lime">04</span><h3>Проведут инспекцию в&nbsp;Китае</h3><p>Проверка комплектации и&nbsp;пробный запуск до&nbsp;отгрузки</p></li><li class="bcard" data-spot><span class="grain" aria-hidden="true"></span><span class="c-lime">05</span><h3>Организуют доставку</h3><p>Логистика и&nbsp;таможня до&nbsp;вашей площадки</p></li><li class="bcard" data-spot><span class="grain" aria-hidden="true"></span><span class="c-lime">06</span><h3>Проведут пусконаладку и&nbsp;обучение</h3><p>Шеф-монтаж, запуск и&nbsp;обучение персонала</p></li></ol>
+  </div>
+</section>
+
+<!-- 6. Наши преимущества -->
+<section class="adv">
+  <div class="container">
+    <h2 class="h2 adv__title">Наши преимущества</h2>
+    <ul class="adv__list">
+      <li class="adv__row"><span class="adv__name"><i class="adv__hex"></i>Опыт и&nbsp;профессионализм</span><p>Опыт и&nbsp;профессионализм сотрудников компании позволит вам купить качественное оборудование для&nbsp;любых задач.</p></li>
+      <li class="adv__row"><span class="adv__name"><i class="adv__hex"></i>Инжиниринг при&nbsp;подборе</span><p>Разрабатываем технологические линии, расставляем оборудование в&nbsp;существующих площадях, проектируем инженерные линии и&nbsp;готовим проектные решения.</p></li>
+      <li class="adv__row"><span class="adv__name"><i class="adv__hex"></i>Оборудование под&nbsp;ваш запрос</span><p>Подбираем оборудование, соответствующее именно вашим запросам, по&nbsp;лучшей цене. Ценим всех клиентов&nbsp;— и&nbsp;состоявшихся, и&nbsp;будущих.</p></li>
+      <li class="adv__row"><span class="adv__name"><i class="adv__hex"></i>Несколько заводов-поставщиков</span><p>Сотрудничаем с&nbsp;несколькими заводами в&nbsp;Китае: предлагаем варианты по&nbsp;цене, качеству, степени автоматизации, способу оплаты и&nbsp;гарантии. Проводим инспекцию оборудования в&nbsp;Китае.</p></li>
+    </ul>
+  </div>
+</section>
+
+
+<section class="section section--flush">
+  <div class="container">
+    <div class="reqs">
+      <div class="reqs__head">
+        <span class="eyebrow c-green">Документы</span>
+        <h2 class="h2">Реквизиты</h2>
+        <a class="btn btn--outline btn--sm" href="#" download><svg class="ic ic--16"><use href="#i-doc"/></svg><span>Скачать карточку компании (PDF)</span></a>
+      </div>
+      <table class="reqs__table"><tr><th>Полное наименование</th><td>ООО «ФАНПЛАЙН+»</td></tr><tr><th>Юридический адрес</th><td>Республика Татарстан, Альметьевский р-н, г. Альметьевск, ул. Акзама Валиханова, д. 2</td></tr><tr><th>ИНН</th><td>1644110357</td></tr><tr><th>КПП</th><td>164401001</td></tr><tr><th>ОГРН</th><td>1251600031858</td></tr></table>
+    </div>
+  </div>
+</section>
+<!-- 7. Заявка. WordPress: Contact Form 7 / WPForms -->
+<section class="lead" id="lead">
+  <div class="container">
+    <div class="lead__box" data-lead>
+      <img class="lead__rings lead__rings--lg" src="assets/icons/rings-lg.svg" width="620" height="620" alt="" aria-hidden="true">
+      <img class="lead__rings lead__rings--sm" src="assets/icons/rings-sm.svg" width="220" height="220" alt="" aria-hidden="true">
+      <div class="lead__text">
+        <h2 class="lead__title">Поможем с&nbsp;выбором <br>и&nbsp;ответим на&nbsp;вопросы</h2>
+        <p>Опишите задачу&nbsp;— подберём оборудование под&nbsp;ваше производство и&nbsp;отправим коммерческое предложение.</p>
+        <a class="lead__phone" href="tel:+78002500851"><svg class="ic ic--18"><use href="#i-phone"/></svg>+7 800 250 08 51</a>
+      </div>
+      <form class="form" data-form novalidate>
+        <label class="field"><input type="text" name="name" placeholder=" " required><span>Имя</span></label>
+        <label class="field"><input type="tel" name="phone" placeholder=" " inputmode="tel" autocomplete="tel" maxlength="18" required><span>Телефон</span></label>
+        <label class="field"><input type="text" name="need" placeholder=" "><span>Какое оборудование нужно</span></label>
+        <label class="check"><input type="checkbox" name="agree" required><i></i>Согласен на&nbsp;обработку персональных данных</label>
+        <button class="btn btn--white btn--sm" type="submit"><span>Получить предложение</span><svg class="ic ic--16"><use href="#i-arrow"/></svg></button>
+        <div class="form__done" aria-live="polite"><b>Заявка отправлена</b>Перезвоним в&nbsp;течение рабочего дня.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ footer.php ============ -->
+<footer class="footer" data-footer>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="container footer__inner">
+    <div class="footer__cols">
+      <div class="footer__company">
+        <a class="footer__logo" href="./"><img src="assets/icons/cube-logo.svg" width="44" height="44" alt=""><span>Fanpline</span></a>
+        <p class="footer__org">Общество с&nbsp;ограниченной ответственностью «ФАНПЛАЙН+»</p>
+        <p class="footer__small">Юридический адрес: Республика Татарстан, Альметьевский р-н, г.&nbsp;Альметьевск, ул.&nbsp;Акзама Валиханова, д.&nbsp;2</p>
+        <p class="footer__small">ИНН 1644110357<br>КПП 164401001<br>ОГРН 1251600031858</p>
+      </div>
+      <div class="footer__col footer__col--goods">
+        <span class="footer__head">Товары</span>
+        <a href="category.html">Линии раскряжевки и&nbsp;распиловки бревен</a>
+        <a href="category.html">Окорочные станки</a>
+        <a href="category.html">Стопоукладчики</a>
+        <a href="category.html">Сушилки шпона</a>
+        <a href="category.html">Шлифование</a>
+        <a href="category.html">Лущение шпона</a>
+        <a href="category.html">Латофлекс</a>
+        <a href="category.html">Прессование фанеры</a>
+        <a href="category.html">Гнутоклееные пресса</a>
+      </div>
+      <div class="footer__col footer__col--goods2">
+        <span class="footer__head">&nbsp;</span>
+        <a href="category.html">Ремонт шпона</a>
+        <a href="category.html">Дробление отходов</a>
+        <a href="category.html">Клеенанесение</a>
+        <a href="category.html">Форматно обрезные станки</a>
+        <a href="category.html">Линии ДСП</a>
+        <a href="category.html">Ламинирование плит</a>
+        <a href="category.html">Станки с&nbsp;ЧПУ</a>
+        <a href="category.html">Станки «шип-паз»</a>
+        <a href="category.html">Гидравлические подъемники</a>
+      </div>
+      <div class="footer__col footer__col--client">
+        <span class="footer__head">Клиенту</span>
+        <a href="./">Главная страница</a>
+        <a href="about.html">О&nbsp;компании Фанплайн</a>
+        <a href="catalog.html">Список оборудования</a>
+        <a href="contacts.html">Контакты</a>
+        <a href="favorites.html">Избранное</a>
+      </div>
+      <div class="footer__col footer__col--help">
+        <span class="footer__head">Как мы можем вам помочь?</span>
+        <a class="footer__phone" href="tel:+78002500851">+7 800 250 08 51</a>
+        <span>09:00–20:00</span>
+        <a href="mailto:fanpline@gmail.com">fanpline@gmail.com</a>
+        <span>Россия, Татарстан, г.&nbsp;Альметьевск</span>
+        <div class="footer__msg">
+          <a class="pill pill--icon" href="https://wa.me/79842733818" target="_blank" rel="noopener"><svg class="ic ic--16 c-lime"><use href="#i-whatsapp"/></svg>WhatsApp</a>
+          <a class="pill pill--icon" href="https://t.me/DmitryiZA" target="_blank" rel="noopener"><svg class="ic ic--16 c-lime"><use href="#i-telegram"/></svg>Telegram</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© ООО «ФАНПЛАЙН+»</span>
+      <span class="footer__links"><a href="privacy.html">Политика конфиденциальности</a><a href="#">Создание сайтов</a></span>
+    </div>
+    <div class="footer__wordmark" aria-hidden="true">
+      <span class="footer__word">FANPLINE</span>
+    </div>
+  </div>
+</footer>
+<!-- ============ /footer.php ============ -->
+<script src="assets/vendor/gsap.min.js" defer></script>
+<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="assets/vendor/lenis.min.js" defer></script>
+<script src="assets/js/main.js" defer></script>
+<script src="assets/js/products.js" defer></script>
+<script src="assets/js/shop.js" defer></script>
+</body>
+</html>

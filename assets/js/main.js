@@ -1,4 +1,4 @@
-/* Фанплайн — главная: анимации и интерактив.
+/* Фанплайн — общий скрипт всех страниц: анимации и интерактив.
    Зависимости (локально): GSAP 3 + ScrollTrigger, Lenis.
    В WordPress: wp_enqueue_script('fanpline-main', ..., ['gsap','scrolltrigger','lenis'], null, true) */
 (function () {
@@ -120,8 +120,13 @@
       });
     });
 
-    /* карточки товаров — поворот станка вслед за курсором */
-    $$('.product').forEach(function (card) {
+  }
+  /* карточки товаров: поворот станка вслед за курсором и «прожектор» линий.
+     bindCards(root) вызывается и для карточек, которые позже дорисовывает shop.js */
+  function bindCards(root) {
+    if (!finePointer || reduce) return;
+    $$('.product', root).forEach(function (card) {
+      if (card.__bound) return; card.__bound = true;
       var img = $('.product__image img', card);
       card.addEventListener('pointermove', function (e) {
         var r = card.getBoundingClientRect();
@@ -136,8 +141,8 @@
       });
     });
 
-    /* «прожектор» линий годовых колец на карточках и строках */
-    $$('.service__card, .more, .product__image').forEach(function (el) {
+    $$('.service__card, .more, .product__image, [data-spot]', root).forEach(function (el) {
+      if (el.__spot) return; el.__spot = true;
       el.addEventListener('pointermove', function (e) {
         var r = el.getBoundingClientRect();
         el.style.setProperty('--px', (e.clientX - r.left) + 'px');
@@ -145,6 +150,7 @@
       });
     });
   }
+  bindCards(document);
 
   /* ---------- Слово FANPLINE: буквы как листы фанеры ----------
      Каждая буква получает «торец» из слоёв шпона (стек text-shadow).
@@ -215,22 +221,10 @@
     restA: [24, 52, 34], restB: [20, 44, 29], hotA: [120, 208, 32], hotB: [20, 145, 74]
   });
 
-  /* ---------- Избранное ---------- */
-  var favCount = $('[data-fav-count]');
-  var favBtn = favCount ? favCount.parentElement : null;
-  $$('[data-fav]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      b.classList.toggle('is-on');
-      b.classList.remove('is-pop'); void b.offsetWidth; b.classList.add('is-pop');
-      var on = $$('[data-fav].is-on').length;
-      if (favCount) favCount.textContent = on;
-      if (favBtn) { favBtn.classList.remove('is-bump'); void favBtn.offsetWidth; favBtn.classList.add('is-bump'); }
-      b.setAttribute('aria-pressed', b.classList.contains('is-on'));
-    });
-  });
+  /* API для shop.js (избранное, корзина, поиск живут там) */
+  window.FP = { bindCards: bindCards, lenis: function () { return lenis; } };
 
   /* ---------- Форма заявки (демо). В WordPress — CF7/WPForms ---------- */
-  var form = $('[data-form]');
 
   /* Маска телефона: +7 (999) 123-45-67 */
   function phoneMask(input) {
@@ -269,23 +263,25 @@
   }
   $$('input[type="tel"]').forEach(phoneMask);
 
-  if (form) {
+  $$('[data-form]').forEach(function (form) {
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var ok = true;
       $$('.field', form).forEach(function (f) {
-        var input = $('input', f);
+        var input = $('input, textarea', f);
         var bad = !!((input.required && !input.value.trim()) || (input.isComplete && input.value && !input.isComplete()));
         f.classList.toggle('is-error', bad);
         if (bad) ok = false;
       });
       var check = $('.check', form);
-      var agree = $('input', check).checked;
-      check.classList.toggle('is-error', !agree);
-      if (!agree) ok = false;
-      if (ok) form.classList.add('is-sent');
+      if (check) {
+        var agree = $('input', check).checked;
+        check.classList.toggle('is-error', !agree);
+        if (!agree) ok = false;
+      }
+      if (ok) { form.classList.add('is-sent'); form.dispatchEvent(new CustomEvent('fp:sent', { bubbles: true })); }
     });
-  }
+  });
 
   /* ================== GSAP-сцены ================== */
   if (!hasGsap || reduce) return;
@@ -294,8 +290,7 @@
   var ST = window.ScrollTrigger;
 
   /* Интро героя: слово поднимается, заголовок проявляется. Станок стоит на месте при скролле */
-  var intro = gsap.timeline({ defaults: { ease: 'expo.out' } });
-  intro
+  if ($('[data-hero]')) gsap.timeline({ defaults: { ease: 'expo.out' } })
     .from('.hero__word .ch', { yPercent: 40, opacity: 0, duration: 1.3, stagger: 0.05 })
     .from('.hero__title .line > span', { yPercent: 110, duration: 1.1, stagger: 0.1 }, 0.25)
     .from('[data-hero-fade]', { opacity: 0, duration: 1, stagger: 0.1 }, 0.55)
@@ -373,7 +368,7 @@
       }
     });
   })();
-  $$('.step__hex').forEach(function (h, i) {
+  if ($('.steps')) $$('.step__hex').forEach(function (h, i) {
     h.style.setProperty('--dash', 140);
     gsap.to(h, {
       '--dash': 0, duration: 1.4, ease: 'power2.inOut', delay: 0.15 + i * 0.09,
@@ -382,8 +377,8 @@
   });
 
   /* Заявка: годовые кольца, параллакс */
-  gsap.to('.lead__rings--lg', { rotate: -25, y: -60, ease: 'none', scrollTrigger: { trigger: '.lead', start: 'top bottom', end: 'bottom top', scrub: true } });
-  gsap.to('.lead__rings--sm', { rotate: 160, y: 110, ease: 'none', scrollTrigger: { trigger: '.lead', start: 'top bottom', end: 'bottom top', scrub: true } });
+  if ($('.lead')) gsap.to('.lead__rings--lg', { rotate: -25, y: -60, ease: 'none', scrollTrigger: { trigger: '.lead', start: 'top bottom', end: 'bottom top', scrub: true } });
+  if ($('.lead')) gsap.to('.lead__rings--sm', { rotate: 160, y: 110, ease: 'none', scrollTrigger: { trigger: '.lead', start: 'top bottom', end: 'bottom top', scrub: true } });
 
   window.addEventListener('load', function () { ST.refresh(); });
   var rt;
