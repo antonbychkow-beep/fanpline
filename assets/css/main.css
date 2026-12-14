@@ -160,7 +160,7 @@ a.topbar__muted:hover { color: #fff; }
 .logo:hover .logo__mark { transform: rotate(60deg); }
 .logo__text { font-size: 24px; font-weight: 600; color: var(--green); letter-spacing: -.01em; }
 .nav { display: flex; gap: 30px; }
-.nav__link {
+.nav__link { white-space: nowrap;
   position: relative; font-size: 13px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase;
   padding: 6px 0;
 }
@@ -175,11 +175,11 @@ a.topbar__muted:hover { color: #fff; }
 .header__actions { display: flex; align-items: center; gap: 10px; }
 .search {
   display: flex; align-items: center; gap: 10px;
-  width: 184px; height: 46px; padding: 0 18px;
+  width: 150px; height: 46px; padding: 0 18px;
   border-radius: 999px; background: #fff; border: 1px solid transparent;
   transition: width .5s var(--ease), border-color .3s;
 }
-.search:focus-within { width: 244px; border-color: var(--green); }
+.search:focus-within { width: 190px; border-color: var(--green); }
 .search__input { border: 0; outline: 0; background: none; width: 100%; font-size: 14px; }
 .search__input::placeholder { color: var(--muted); }
 .search__input::-webkit-search-cancel-button { display: none; }
@@ -604,8 +604,11 @@ main { overflow-x: clip; }
 
 /* ---------- Планшет ---------- */
 @media (max-width: 1380px) {
-  .nav { gap: 20px; }
-  .search { width: 180px; }
+  .nav { gap: 16px; }
+  .nav__link { font-size: 12px; letter-spacing: .02em; }
+  .search { width: 112px; padding: 0 14px; gap: 8px; }
+  .search:focus-within { width: 150px; }
+  .header__actions { gap: 8px; }
 }
 @media (max-width: 1200px) {
   :root { --pad: 32px; }

@@ -179,6 +179,23 @@
     }
     function paintAll() { letters.forEach(function (L) { L.el.style.textShadow = shadow(L); }); }
     paintAll();
+    /* на тачскрине курсора нет: по слову периодически пробегает волна «приподнятых» букв */
+    if (!finePointer && !reduce && opt.auto) {
+      var visible = true, t0 = performance.now(), n = letters.length;
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; if (visible) requestAnimationFrame(wave); }, { threshold: 0 }).observe(el);
+      var wave = function (now) {
+        if (!visible) return;
+        var pos = ((now - t0) / 110) % (n + 10) - 5;
+        letters.forEach(function (L, i) {
+          var f = Math.max(0, 1 - Math.abs(i - pos) / 3.2); f = f * f * (3 - 2 * f);
+          L.d = opt.rest + f * (opt.max - opt.rest); L.t = f;
+          L.x = 0.55 + (-0.7 - 0.55) * f; L.y = 0.85 + (0.5 - 0.85) * f;
+        });
+        paintAll();
+        requestAnimationFrame(wave);
+      };
+      requestAnimationFrame(wave);
+    }
     if (!finePointer || reduce) return;
     var zone = opt.zone || el, running = false;
     function tick() {
@@ -213,7 +230,7 @@
     });
   }
   plyWord($('.hero__word'), {
-    zone: $('[data-hero]'), rest: 3, max: 14, step: 1.6, radius: 420,
+    zone: $('[data-hero]'), auto: true, rest: 3, max: 10, step: 1.6, radius: 420,
     restA: [216, 221, 208], restB: [202, 208, 192], hotA: [120, 208, 32], hotB: [20, 145, 74]
   });
   plyWord($('.footer__word'), {
@@ -338,7 +355,7 @@
       ease: 'none',
       scrollTrigger: {
         trigger: flow, pin: true, start: 'top top',
-        end: function () { return '+=' + step() * (n - 1) * 1.1; },
+        end: function () { return '+=' + step() * (n - 1) * (window.innerWidth < 760 ? 0.75 : 1.1); },
         scrub: 0.8, invalidateOnRefresh: true,
         onUpdate: function (self) { paint(self.progress); }
       }

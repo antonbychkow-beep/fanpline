@@ -689,7 +689,7 @@ def contacts():
     page('contacts', 'Контакты', 'Контакты Фанплайн: телефон, e-mail, адрес в Альметьевске, мессенджеры и форма обратной связи.', body, lead=False, header_lead='#feedback')
 
 def cart():
-    body = phero('cart', 'Товары в корзине', ['<span data-cart-tag>3 позиции</span>', 'Цена фиксируется в КП'], [('', 'Корзина')]) + '''
+    body = phero('cart', 'Оформление заказа', ['<span data-cart-tag>3 позиции</span>', 'Цена фиксируется в КП'], [('', 'Корзина')]) + '''
 <section class="section">
   <div class="container cart" data-cart>
     <div class="cart__main">
