@@ -234,7 +234,7 @@
     restA: [216, 221, 208], restB: [202, 208, 192], hotA: [120, 208, 32], hotB: [20, 145, 74]
   });
   plyWord($('.footer__word'), {
-    zone: $('[data-footer]'), rest: 0, max: 12, step: 1.6, radius: 380,
+    zone: $('[data-footer]'), auto: true, rest: 0, max: 9, step: 1.6, radius: 380,
     restA: [24, 52, 34], restB: [20, 44, 29], hotA: [120, 208, 32], hotB: [20, 145, 74]
   });
 

@@ -138,10 +138,10 @@
 .footer__col--help .footer__phone { font-size: 17px; }
 .footer__msg { flex-wrap: wrap; }
 .footer__bottom { padding: 18px 0; font-size: 12px; gap: 12px; }
-.footer__wordmark { height: .9em; font-size: 19.4vw; line-height: 1; letter-spacing: -.04em; }
+.footer__wordmark { height: .84em; font-size: 19.4vw; line-height: 1; letter-spacing: -.04em; margin-bottom: 20px; }
 .footer__links { flex-direction: column; gap: 6px; align-items: flex-end; }
 .adv__row { padding-left: 0; }
-.footer__word { left: -2px; }
+.footer__word { left: -2px; top: -.08em; }
 .footer__col a:hover { transform: none; }
 
 /* Сцена «От бревна до фанеры» */
