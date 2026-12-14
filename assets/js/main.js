@@ -185,11 +185,12 @@
       if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; if (visible) requestAnimationFrame(wave); }, { threshold: 0 }).observe(el);
       var wave = function (now) {
         if (!visible) return;
-        var pos = ((now - t0) / 110) % (n + 10) - 5;
+        var pos = ((now - t0) / 190) % (n + 12) - 6;
         letters.forEach(function (L, i) {
-          var f = Math.max(0, 1 - Math.abs(i - pos) / 3.2); f = f * f * (3 - 2 * f);
-          L.d = opt.rest + f * (opt.max - opt.rest); L.t = f;
-          L.x = 0.55 + (-0.7 - 0.55) * f; L.y = 0.85 + (0.5 - 0.85) * f;
+          var f = Math.max(0, 1 - Math.abs(i - pos) / 5); f = f * f * (3 - 2 * f);
+          var d = opt.rest + f * (opt.max - opt.rest);
+          L.d += (d - L.d) * 0.12; L.t += (f - L.t) * 0.12;
+          L.x += (0.55 + (-0.7 - 0.55) * f - L.x) * 0.12; L.y += (0.85 + (0.5 - 0.85) * f - L.y) * 0.12;
         });
         paintAll();
         requestAnimationFrame(wave);
